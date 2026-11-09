@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { interestForm } from "@/content/site";
+import { interestForm, contactEmail } from "@/content/site";
 
 const live = interestForm.action.length > 0;
 
@@ -15,14 +15,23 @@ export default function InterestForm() {
         <p className="rail text-ink/70">Sign-up coming soon</p>
         <h3 className="mt-2 text-[1.4rem]">This sign-up is not open yet</h3>
         <p className="mt-3 max-w-[52ch] text-[14.5px] leading-[1.68] text-ink/82">
-          We are setting up an email sign-up. Until then, check back here.
+          Want to hear the moment registration opens? Email us with your name and
+          institution and we will add you to the list.
         </p>
-        <Link
-          href="/people/?group=advisor"
-          className="mt-4 inline-block border-b border-navy/40 pb-0.5 text-[14.5px] text-navy hover:border-navy"
-        >
-          Find your advisor →
-        </Link>
+        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          <a
+            href={`mailto:${contactEmail}?subject=${encodeURIComponent("Tell me when Australs 2027 registration opens")}`}
+            className="inline-block border-b border-navy/40 pb-0.5 text-[14.5px] text-navy hover:border-navy"
+          >
+            Email us to join the list →
+          </a>
+          <Link
+            href="/people/"
+            className="inline-block border-b border-navy/40 pb-0.5 text-[14.5px] text-navy hover:border-navy"
+          >
+            Find your advisor →
+          </Link>
+        </div>
       </div>
     );
   }

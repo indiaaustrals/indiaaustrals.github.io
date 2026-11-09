@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { nav, site } from "@/content/site";
-import { counts } from "@/content/progress";
 import Tiger from "./Tiger";
 
 export default function Nav() {
@@ -47,13 +46,6 @@ export default function Nav() {
           })}
         </nav>
 
-        <Link
-          href="/progress"
-          className="hidden items-center gap-2 self-center border border-ink/30 px-3 py-1.5 text-[12px] transition-colors duration-150 hover:border-navy hover:bg-navy hover:text-cream xl:flex"
-        >
-          <span className="datum">{counts.waiting}</span>
-          <span>open questions</span>
-        </Link>
 
         <button
           type="button"
@@ -68,7 +60,7 @@ export default function Nav() {
 
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="border-t border-ink/15 lg:hidden">
-          {[...nav, { href: "/progress", label: "Where the website stands" }].map(
+          {nav.map(
             (n) => (
               <Link
                 key={n.href}

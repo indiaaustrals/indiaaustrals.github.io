@@ -13,11 +13,14 @@ export default function PersonCard({
   p,
   size = "md",
   creds = 4,
+  showBio = true,
 }: {
   p: Person;
   size?: "lg" | "md" | "sm";
   /** How many credits to list under the photo. 0 hides them. */
   creds?: number;
+  /** Show the short bio (people page). Off for compact grids. */
+  showBio?: boolean;
 }) {
   const type = {
     lg: { name: "text-[1.35rem]", meta: "text-[13.5px]", pad: "p-2" },
@@ -25,8 +28,9 @@ export default function PersonCard({
     sm: { name: "text-[0.98rem]", meta: "text-[12px]", pad: "p-1.5" },
   }[size];
   // Advisors get their record only; everyone else gets a bio too, where we have one.
-  const bio = p.group === "advisor" ? undefined : p.bio;
-  const shown = p.credits.slice(0, creds);
+  const bio = p.group === "advisor" || !showBio ? undefined : p.bio;
+  // A bio already tells the record, so the credit list only shows without one.
+  const shown = bio ? [] : p.credits.slice(0, creds);
 
   return (
     <div>

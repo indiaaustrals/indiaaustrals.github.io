@@ -4,7 +4,6 @@ import Tiger from "./Tiger";
 import Countdown from "./Countdown";
 import { asset } from "@/lib/asset";
 import { site } from "@/content/site";
-import { counts } from "@/content/progress";
 
 export default function Hero() {
   return (
@@ -48,13 +47,12 @@ export default function Hero() {
 
       {/* The state of play, in one line. */}
       <div className="border-t border-ink/15 bg-paper-2/70">
-        <dl className="mx-auto grid max-w-[1180px] grid-cols-2 divide-ink/15 px-4 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x">
+        <dl className="mx-auto grid max-w-[1180px] grid-cols-2 divide-ink/15 px-4 sm:grid-cols-4 lg:divide-x">
           {[
             ["Dates", site.datesLabel],
             ["Venue", `${site.venue}, ${site.city}`],
             ["Registration", "Not open yet"],
             ["Countdown", <Countdown key="c" />],
-            ["Open questions", <Link key="q" href="/progress/" className="border-b border-navy/40 hover:border-navy">{counts.waiting}, with names</Link>],
           ].map(([k, v], i) => (
             <div key={i} className="border-t border-ink/15 py-3 lg:border-t-0 lg:px-4 lg:first:pl-0">
               <dt className="rail text-ink/70">{k as string}</dt>

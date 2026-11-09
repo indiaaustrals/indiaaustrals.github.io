@@ -39,6 +39,7 @@ export const people: Person[] = [
     country: "India",
     region: "South Asia",
     photo: "pranav-kagalkar",
+    bio: "Pranav is a lawyer and public policy master's student at the National University of Singapore. He has judged four World Universities Debating Championship Finals, chaired two Asian Debating Championship Finals, judged three Australs Championships and two Asian British Parliamentary Championship Finals. He has served as the Deputy Chief Adjudicator at the World Championship 2025 and the Asian British Parliamentary Championship 2022.",
     credits: [
       { event: "wudc", year: "2025", role: "Deputy Chief Adjudicator" },
       { event: "abp", year: "2022", role: "Deputy Chief Adjudicator" },
@@ -62,6 +63,7 @@ export const people: Person[] = [
     country: "Australia",
     region: "Oceania",
     photo: "ally-pitt",
+    bio: "Ally has spoken in and chaired two consecutive Australasian Championship Grand Finals. A dedicated Australian and regional debater, she has served as the Chief Adjudicator of the Australian Nationals and the Australian Women & Gender Minorities Debating Championship, and broken at the World Universities Debating Championships as both a speaker and a judge. She studied at the Australian National University and is pursuing a PhD in Switzerland.",
     credits: [
       { event: "australs", year: "2026", role: "Open Grand Finals Chair" },
       { event: "australs", year: "2025", role: "Grand Finalist, 3rd Best Speaker" },
@@ -78,6 +80,7 @@ export const people: Person[] = [
     country: "South Korea",
     region: "North East Asia",
     photo: "sunghyun-park",
+    bio: "Sunghyun is a student of Anthropology and Educational Policy at Seoul National University. He was 3rd best EFL Speaker at WUDC 2026. He also served as the Chief Adjudicator at the Asian British Parliamentary Championship 2025 and the North East Asian Debating Championship 2024.",
     credits: [
       { event: "abp", year: "2025", role: "Chief Adjudicator" },
       { event: "neadc", year: "2024", role: "Chief Adjudicator" },
@@ -95,6 +98,7 @@ export const people: Person[] = [
     country: "Australia",
     region: "Oceania",
     photo: "jemma-griffin",
+    bio: "Jemma has served as Director of Tabulation at the Australasian Debating Championships in 2026, on the Tabulation Team for Australs in 2024 and 2025, on the Tabulation Team for the World Universities Debating Championship in 2026 and 2027, and at the Easters Debating Championship in 2025 and 2026.",
     credits: [
       { event: "australs", year: "2026", role: "Tab Director" },
       { event: "australs", year: "2024", role: "Tab Team" },
@@ -113,6 +117,7 @@ export const people: Person[] = [
     country: "India",
     region: "South Asia",
     photo: "pranjal-singla",
+    bio: "Pranjal graduated from Delhi Technological University with a degree in Information Technology in 2024 and currently works as a Software Engineer in the Capital Markets sector. She has managed tabulation of records and results at over 15 tournaments and was an ESL Semi-Finalist at the Nepal Australs Debating Championship 2021.",
     credits: [
       { event: "nalsar", year: "2024", role: "Tab Director" },
       { event: "cupd", year: "2024", role: "Tab Director" },
@@ -130,6 +135,7 @@ export const people: Person[] = [
     country: "India",
     region: "South Asia",
     photo: "v-sayiram",
+    bio: "V Sayiram graduated from Delhi Technological University in 2024 with a degree in Electrical Engineering. On graduating, he joined Boston Consulting Group, where he spent two years as a Research Associate in the Operations practice, working for some of India's largest public and private-sector clients. He served as Deputy Chief Adjudicator at the 2025 Asian British Parliamentary Championships in Kuantan and was a Semifinalist (ESL) at the Panama World Universities Debating Championships.",
     credits: [
       { event: "abp", edition: "Kuantan", role: "Deputy Chief Adjudicator" },
       { event: "wudc", edition: "Panama", role: "ESL Semifinalist" },
@@ -174,6 +180,7 @@ export const people: Person[] = [
     country: "India",
     region: "South Asia",
     photo: "vani-bhardwaj",
+    bio: "Vani is an advocate based in New Delhi and a graduate of Dr. RMLNLU, Lucknow. They have organised five editions of the flagship RML Parliamentary Debate Tournament, and have also served as a Quarterfinals judge at the Malaysia Asian British Parliamentary Championship 2026 and judged the ESL Finals Panel at the Australian Women & Gender Minorities Debating Championship 2025.",
     credits: [
       { event: "abp", year: "2025", role: "Quarter-Finals Panellist" },
       { event: "awgmdc", year: "2025", role: "ESL Finals Panellist" },
@@ -188,6 +195,7 @@ export const people: Person[] = [
     country: "India",
     region: "South Asia",
     photo: "vansh-chadha",
+    bio: "Vansh is a graduate in Electronics and Communication Engineering from Delhi Technological University. He was a Grand Finalist and Asia's 5th Best Speaker at the Asian British Parliamentary Debate Championship 2025. He has also been on the Chief Adjudication Teams of the Australs Debate Championship 2026 and the Guangzhou Asian Debating Championship 2025.",
     credits: [
       { event: "australs", year: "2026", role: "Deputy Chief Adjudicator" },
       { event: "uadc", year: "2025", role: "Deputy Chief Adjudicator" },
@@ -202,6 +210,7 @@ export const people: Person[] = [
     country: "India",
     region: "South Asia",
     photo: "shivangi-sharma",
+    bio: "Shivangi is a corporate lawyer based in New Delhi, working in Banking, Finance and M&A. She has served as a Deputy Core Adjudicator at the NALSAR Debate Championship 2026, one of India's largest debating tournaments, and currently serves as the Chairperson of the Indian Women & Gender Minorities Council. She has a range of credentials as a speaker and judge at national and international tournaments, including being an ESL Finalist at the IIT Bombay Debate 2024. She has also organised five tournaments, online and offline, hosting people across India and Asia.",
     credits: [],
   },
   {
@@ -212,6 +221,18 @@ export const people: Person[] = [
     country: "India",
     region: "South Asia",
     photo: "garvit-gosain",
+    bio: "Garvit is an engineer by trade with a degree in Computer Science from Vellore Institute of Technology. He was part of the team that won the 2026 Asian Championship in Bali. He currently works in the Capital Markets Technology sector as a product manager.",
+    credits: [],
+  },
+  {
+    slug: "sanjyot",
+    name: "Sanjyot",
+    group: "oc",
+    role: "Organising Committee",
+    country: "India",
+    region: "South Asia",
+    affiliation: "Government Law College, Mumbai",
+    bio: "Sanjyot is a penultimate-year law student at Government Law College, Mumbai, with a Diploma in Cyber Law. She has served as Deputy Core Adjudicator at the 14th RML Parliamentary Debate 2026, and has spoken and judged at national and international tournaments, including reaching the Open Semifinals at the Bangkok Australasian Women & Gender Minorities Debating Championship. She has also helped organise several national and international tournaments.",
     credits: [],
   },
   {

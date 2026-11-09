@@ -25,13 +25,19 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://indiaaustrals.github.io"),
+  keywords: ["Australs 2027", "Australasian Intervarsity Debating Championship", "India Australs", "debating", "IIT Delhi", "New Delhi"],
   title: { default: `${site.name}. ${site.longName}`, template: `%s · ${site.name}` },
   description: `The Australasian Intervarsity Debating Championship comes to India. ${site.datesLabel}, at ${site.venue}, ${site.city}.`,
   openGraph: {
     title: site.name,
     description: `${site.longName}. ${site.datesLabel}, ${site.venue}, ${site.city}.`,
     type: "website",
+    url: "/",
+    siteName: site.name,
+    images: [{ url: "/img/photos/iitd-main-building-2.webp", width: 1400, height: 1050, alt: "IIT Delhi, the venue for Australs 2027" }],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

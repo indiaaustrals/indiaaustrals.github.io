@@ -133,10 +133,10 @@ export function Prose({ children, className = "" }: { children: React.ReactNode;
 export function Pending({ who, children }: { who: string; children: React.ReactNode }) {
   return (
     <p className="box border-l-2 border-l-gold bg-gold/8 px-4 py-3 text-[14.5px] leading-relaxed">
-      <span className="rail mr-2 align-middle text-ink/70">Not settled</span>
+      <span className="rail mr-2 align-middle text-ink/70">Coming soon</span>
       {children}{" "}
-      <Link href="/progress" className="whitespace-nowrap border-b border-navy/40 hover:border-navy">
-        {who} →
+      <Link href="/contact" className="whitespace-nowrap border-b border-navy/40 hover:border-navy" title={`Ask ${who}`}>
+        Ask us →
       </Link>
     </p>
   );

@@ -88,7 +88,7 @@ export default function Tournament() {
               </p>
             </Prose>
             <Link href="/people/" className="mt-6 inline-block border-b border-navy/40 pb-0.5 text-[14.5px] text-navy hover:border-navy">
-              All thirty-three people
+              All {people.length} people
             </Link>
           </div>
           <ul className="border-t border-ink/15 self-start">

@@ -4,10 +4,7 @@ import { nav } from "@/content/site";
 
 export const metadata = { title: "Page not found" };
 
-const all = [
-  ...nav,
-  { href: "/progress", label: "Where the website stands" },
-];
+const all = [{ href: "/", label: "Home" }, ...nav];
 
 export default function NotFound() {
   return (

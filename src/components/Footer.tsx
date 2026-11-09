@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Rail from "./Rail";
 import Tiger from "./Tiger";
-import { site, footerNav } from "@/content/site";
+import { site, footerNav, contactEmail } from "@/content/site";
 
 export default function Footer() {
   return (
@@ -46,11 +46,11 @@ export default function Footer() {
               Contact
             </Link>{" "}
             ·{" "}
-            <Link href="/progress" className="underline decoration-cream/30 underline-offset-4 hover:text-gold">
-              Where the website stands
-            </Link>
+            <a href={`mailto:${contactEmail}`} className="underline decoration-cream/30 underline-offset-4 hover:text-gold">
+              {contactEmail}
+            </a>
           </p>
-          <p className="datum text-cream/72">Updated {site.buildUpdated}</p>
+          <p className="datum text-cream/72">© {site.name}</p>
         </div>
         <p className="mt-6 text-center text-[15px] text-cream/85">
           Website created by <span className="text-gold">Mahor Nagda</span>

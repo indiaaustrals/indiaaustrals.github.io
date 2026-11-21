@@ -20,9 +20,9 @@ export const noVisaNeeded: string[] = ["Bhutan", "Nepal"];
 
 /** The three buttons under every answer. */
 export const visaLinks = [
-  { label: "Indian visa portal", href: "https://indianvisaonline.gov.in/" },
-  { label: "Countries that can get an e-Visa", href: "https://indianvisaonline.gov.in/evisa/tvoa.html" },
-  { label: "Countries that can get a visa on arrival", href: "https://indianvisaonline.gov.in/visa/visa-on-arrival.html" },
+  { label: "Official Indian Visa Portal", href: "https://indianvisaonline.gov.in/" },
+  { label: "Countries Eligible for E-Visa Applications", href: "https://indianvisaonline.gov.in/evisa/tvoa.html" },
+  { label: "Countries Eligible for Visa on Arrival Applications", href: "https://indianvisaonline.gov.in/visa/visa-on-arrival.html" },
 ];
 
 /** Every passport country or territory in the drop-down (India left out). `flag` names the file in public/flags/. */

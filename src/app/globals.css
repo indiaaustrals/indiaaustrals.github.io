@@ -39,6 +39,18 @@
   a[href^="mailto:"], a[href^="http"] { overflow-wrap: anywhere; }
   html, body { overflow-x: clip; }
 
+  /* Body copy is justified site-wide. Hyphenation keeps narrow phone columns from opening wide gaps.
+     Utilities (text-center etc.) sit in a later layer, so they still win where set. */
+  p, li, dd, blockquote, figcaption {
+    text-align: justify;
+    text-justify: inter-word;
+    text-wrap: pretty;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+  /* Never hyphenate links: a broken email must not look like it has a dash in it. */
+  p a, li a, dd a { -webkit-hyphens: manual; hyphens: manual; }
+
   h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.06; }
 
   /* Paper grain, laid once under a section. */

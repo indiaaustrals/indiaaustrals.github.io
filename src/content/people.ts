@@ -153,6 +153,7 @@ export const people: Person[] = [
     region: "South Asia",
     affiliation: "Debate Secretary, NUALS",
     photo: "krishnatara-senthil-kumar",
+    bio: "Tara is a 4th year Law Student focusing on Humanitarian and Environmental law. She has been a part of Organising Committees for 35+ events, and she dabbles in freelance graphic design frequently. She has served as the Debating Secretary at her college, co-convened the 10th edition of the flagship debate tournament of her college, and has qualified at the NLS Parliamentary Debate Tournament, PES Parliamentary Debate Tournament, and placed in the top 10 speakers at multiple other debating tournaments.",
     credits: [
       { event: "nuals-pd", year: "2026", role: "Co-Convenor" },
       { event: "nls-pd", year: "2024", role: "Quarter-Finalist" },
@@ -166,6 +167,7 @@ export const people: Person[] = [
     country: "India",
     region: "South Asia",
     photo: "rajat-mukherjee",
+    bio: "Rajat is a final-year B.Tech CSE student working as a Talent Acquisition Consultant in Bangalore. He has convened 5+ international tournaments, including East India Pre-Worlds and East India Pre-ABP. His debating achievements include winning NIT Durgapur Debate Tournament in 2026 and finishing as runner-up at Heritage Debate Tournament 2026, alongside several other accolades.",
     credits: [
       { event: "east-india-pre-abp", year: "2026", role: "Convenor" },
       { event: "east-india-pre-wudc", year: "2025", role: "Co-Convenor" },
@@ -226,13 +228,14 @@ export const people: Person[] = [
   },
   {
     slug: "sanjyot",
-    name: "Sanjyot",
+    name: "Sanjyot Umbrajkar",
     group: "oc",
     role: "Organising Committee",
     country: "India",
     region: "South Asia",
     affiliation: "Government Law College, Mumbai",
-    bio: "Sanjyot is a penultimate-year law student at Government Law College, Mumbai, with a Diploma in Cyber Law. She has served as Deputy Core Adjudicator at the 14th RML Parliamentary Debate 2026, and has spoken and judged at national and international tournaments, including reaching the Open Semifinals at the Bangkok Australasian Women & Gender Minorities Debating Championship. She has also helped organise several national and international tournaments.",
+    photo: "sanjyot",
+    bio: "Sanjyot is a penultimate-year law student at Government Law College, Mumbai, with a Diploma in Cyber Law. She has served as Deputy Core Adjudicator at the 14th RML Parliamentary Debate 2026, and has a variety of credentials as a speaker and a judge at national and international tournaments, including reaching the Open Semifinals as a Judge at the Bangkok Australasian Women & Gender Minorities Debating Championship 2026. She has also organised several national and international tournaments.",
     credits: [],
   },
   {

@@ -172,27 +172,27 @@ export default function VisaChecker() {
               <ul className="mt-3 border-t border-ink/12">
                 <Route
                   ok={online}
-                  title="e-Visa, online"
-                  note={online ? "Apply on the Indian visa portal. This is the easiest route." : "Not open to your passport."}
+                  title="e-Visa"
+                  note={online ? "Apply on the Official Indian Visa Portal. This is the easiest route." : "Not open to your passport."}
                 />
                 <Route
                   ok={onArrival}
-                  title="Visa on arrival"
+                  title="Visa on Arrival"
                   note={
                     onArrival
                       ? pick.name === "United Arab Emirates"
-                        ? "At Delhi airport, but only if you have held an Indian e-Visa or regular visa before."
+                        ? "At Delhi airport, but only if you have held an Indian e-Visa or Regular Visa before."
                         : "At Delhi airport when you land."
                       : "Not open to your passport."
                   }
                 />
                 <Route
                   ok
-                  title="Regular visa"
+                  title="Regular Visa"
                   note={
                     online
-                      ? "Also possible, at the Indian embassy or consulate near you."
-                      : "Apply at the Indian embassy or consulate near you. Start early."
+                      ? "You may also apply at your nearest Indian Embassy or Consulate."
+                      : "You may apply at your nearest Indian Embassy or Consulate."
                   }
                 />
               </ul>

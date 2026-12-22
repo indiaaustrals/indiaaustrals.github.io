@@ -1,20 +1,20 @@
 import { Band, SubNav, H2, Prose } from "@/components/Shell";
 import RegisterHead from "@/components/RegisterHead";
 import { contactEmail } from "@/content/site";
-import { judgeAllocation, round1, round2, teamAllocation, teamExample } from "@/content/registration";
+import { judgeAllocation, registrationFee, round1, round2, teamAllocation, teamExample } from "@/content/registration";
 import { softEmail } from "@/lib/softEmail";
 
 export const metadata = {
   title: "Register",
   description:
-    "Registration for India Australs 2027: the dates for both rounds, how teams and judges are allocated, refunds and who can enter.",
+    "Registration for India Australs 2027: the dates for both rounds, the fee, how teams and judges are allocated, refunds and who can enter.",
 };
 
 const sections = [
   { id: "round-1", label: "Round 1" },
   { id: "allocation", label: "Round 1 allocation" },
   { id: "round-2", label: "Round 2" },
-  { id: "refunds", label: "Refunds" },
+  { id: "fee", label: "Fee and refunds" },
   { id: "who", label: "Who can enter" },
   { id: "judges", label: "Judges" },
 ];
@@ -88,8 +88,12 @@ export default function Register() {
         </Prose>
       </Band>
 
-      <Band id="refunds" tone="navy">
-        <H2>No refunds for unused slots</H2>
+      <Band id="fee" tone="navy">
+        <H2>Registration fee</H2>
+        <p className="mt-4 max-w-[68ch] text-[15.5px] leading-[1.72] text-cream/90">
+          The registration fee is exactly <strong>{registrationFee}</strong>.
+        </p>
+        <h3 className="mt-8 text-[1.4rem]">No refunds for unused slots</h3>
         <p className="mt-4 max-w-[68ch] text-[15.5px] leading-[1.72] text-cream/90">
           No refunds will be offered at any stage of the registration process under any circumstance.
           All payments are final. This applies to both the Round 1 and Round 2 registration periods.

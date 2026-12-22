@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { registrationFee } from "@/content/registration";
 import { countries } from "@/content/visa";
 import { H2 } from "@/components/Shell";
 import { messageOf } from "@/lib/portal";
@@ -103,8 +104,8 @@ export default function RegistrationForm({
 
         <div className="border-t border-ink/15 pt-6">
           <div className="max-w-[60ch] text-[14.5px] leading-[1.62]">
-            This is a request. What you receive depends on tournament capacity, and payments are never
-            refunded. <Link href="/register/#allocation" className="border-b border-navy/40 hover:border-navy">How slots are allocated</Link>.
+            This is a request. What you receive depends on tournament capacity. The registration
+            fee is {registrationFee}, and payments are never refunded. <Link href="/register/#allocation" className="border-b border-navy/40 hover:border-navy">How slots are allocated</Link>.
             Once you submit, the form locks; we can reopen it if something needs to change.
           </div>
           <Say error={error} />

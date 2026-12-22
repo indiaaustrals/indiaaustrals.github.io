@@ -9,16 +9,18 @@ export const rounds = [
     opens: "2026-12-25T12:00:00+05:30",
     closes: "2027-01-20T23:59:59+05:30",
     opensLabel: "25 December 2026, 12.00 PM IST",
-    closesLabel: "20 January 2027, 11.59 PM IST",
+    closesLabel: "20 January 2027, 23:59 IST",
   },
   {
     name: "Round 2",
     opens: "2027-03-16T12:00:00+05:30",
     closes: "2027-04-10T23:59:59+05:30",
     opensLabel: "16 March 2027, 12.00 PM IST",
-    closesLabel: "10 April 2027, 11.59 PM IST",
+    closesLabel: "10 April 2027, 23:59 IST",
   },
 ];
+
+export const registrationFee = "580 USD";
 
 /** What to tell people now, given whether the form is really open. */
 export function registrationNotice(open: boolean, now: number): { title: string; note: string } {

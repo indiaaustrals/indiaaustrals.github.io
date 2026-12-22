@@ -70,18 +70,24 @@ database itself decides what each person may see or change. All of those rules a
 ### Setting it up, once
 
 1. Create a project at supabase.com, in a region near Delhi such as Mumbai.
-2. Send it the tables, rules and login settings:
+2. Send it the tables and rules:
 
    ```
    npx supabase login
    npx supabase link --project-ref <project ref>
    npx supabase db push --remote
-   npx supabase config push
    ```
 
 3. In the dashboard, under Authentication, add your own SMTP server (Amazon SES,
    Google Workspace or similar), then raise the email rate limit to suit. Supabase's
    built-in email is for testing only: it sends a few an hour, to your own project team.
+   Only then send the login settings, because the free plan refuses custom email
+   templates until SMTP is set up:
+
+   ```
+   npx supabase config push
+   ```
+
    Check that both the "Confirm signup" and "Magic link" templates show the code.
 4. Add the admins, in the SQL editor. Each one then logs in at `/admin` with a code,
    like anyone else. It works before or after their first login:

@@ -91,6 +91,44 @@ database itself decides what each person may see or change. All of those rules a
    project's API settings. Both are public. Never put the secret or service-role key here.
 6. Publish. Registration starts closed; open it from `/admin`.
 
+### Automatic emails
+
+Submitting a registration emails the university and Org Comm. Confirming, rejecting
+or sending one back emails the university. A payment marked "received" emails the
+people who check payments. Org Comm can edit the wording, see what failed and send
+it again under Emails in `/admin`. A failed email never undoes a decision.
+
+The database queues the emails, and the `send-emails` function sends them. To turn it on:
+
+1. Make up a long random secret, for example with `openssl rand -hex 32`.
+2. Save the secret and your SMTP details in `supabase/functions/.env` (git ignores
+   it), then upload them and the function. The port must be 465: Supabase blocks 587.
+
+   ```
+   SEND_EMAILS_SECRET=<the secret>
+   SMTP_HOST=smtp.example.com
+   SMTP_PORT=465
+   SMTP_USER=<user>
+   SMTP_PASS=<password>
+   SMTP_FROM=India Australs 2027 <registration@example.com>
+   SMTP_REPLY_TO=indiaaustrals@indiandebatingleague.com
+   ```
+
+   ```
+   npx supabase secrets set --env-file supabase/functions/.env
+   npx supabase functions deploy send-emails
+   ```
+
+3. In the SQL editor, tell the database where the function is and where the site lives:
+
+   ```
+   select vault.create_secret('https://<project ref>.supabase.co/functions/v1/send-emails', 'send_emails_url');
+   select vault.create_secret('<the secret>', 'send_emails_secret');
+   update settings set site_url = 'https://<the site''s address, no slash at the end>';
+   ```
+
+Until then emails wait in the queue, and they all go out once it is on.
+
 Before taking real registrations, turn on a paid plan or another form of database
 backup, and practise restoring one.
 

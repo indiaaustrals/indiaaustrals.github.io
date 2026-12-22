@@ -5,6 +5,7 @@ import { Band, H2 } from "@/components/Shell";
 import Gate, { type Access } from "./Gate";
 import AdminRegistrations from "./AdminRegistrations";
 import AdminMembers from "./AdminMembers";
+import AdminEmails from "./AdminEmails";
 import AdminLog from "./AdminLog";
 
 export default function Admin() {
@@ -14,6 +15,7 @@ export default function Admin() {
 const tabs = [
   { key: "registrations", label: "Registrations", needs: "registrations.read", View: AdminRegistrations },
   { key: "members", label: "Members and roles", needs: "members.read", View: AdminMembers },
+  { key: "emails", label: "Emails", needs: "emails.manage", View: AdminEmails },
   { key: "log", label: "Audit log", needs: "audit.read", View: AdminLog },
 ];
 

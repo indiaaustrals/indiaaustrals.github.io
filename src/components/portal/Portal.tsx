@@ -72,7 +72,7 @@ function Mine({ access }: { access: Access }) {
 
   const save = async (draft: Draft, submit: boolean) => {
     await call("save_registration", { p: draft, p_submit: submit });
-    setOk(submit ? "Submitted. This page always shows where your registration stands." : "Draft saved.");
+    setOk(submit ? "Submitted. We are emailing you a copy of your reference, and this page always shows where things stand." : "Draft saved.");
     await load();
   };
 

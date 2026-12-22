@@ -69,7 +69,7 @@ export default function AdminRegistration({
   };
 
   const decide = (to: Status) =>
-    run(`Now ${statusLabel[to].toLowerCase()}. The university sees this in its portal. No email is sent, so write to them.`, async () => {
+    run(`Now ${statusLabel[to].toLowerCase()}. We are emailing the university; the Emails tab shows if it went.`, async () => {
       await call("review_registration", { p_id: reg.id, p_decision: to, p_message: message });
       setMessage("");
       await onChange();

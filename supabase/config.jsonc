@@ -4,6 +4,10 @@
   "project_id": "india-australs",
   "api": { "enabled": true, "schemas": ["public"], "max_rows": 1000 },
   "db": { "major_version": 17 },
+  "functions": {
+    // The database calls this, not a logged-in person. It checks its own secret instead.
+    "send-emails": { "verify_jwt": false }
+  },
   "auth": {
     "enabled": true,
     "site_url": "https://indiaaustrals.github.io",

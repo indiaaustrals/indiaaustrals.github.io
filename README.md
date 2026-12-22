@@ -75,7 +75,7 @@ database itself decides what each person may see or change. All of those rules a
    ```
    npx supabase login
    npx supabase link --project-ref <project ref>
-   npx supabase db push
+   npx supabase db push --remote
    npx supabase config push
    ```
 

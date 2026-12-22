@@ -146,10 +146,10 @@ function Login({ note, onDone }: { note?: string; onDone: () => Promise<void> })
       {sentTo ? (
         <form className="mt-4" onSubmit={(e) => { e.preventDefault(); void verify(); }}>
           <div className="mb-4 text-[15px] leading-[1.62] [overflow-wrap:anywhere]">
-            We sent a 6-digit code to <strong>{sentTo}</strong>. It runs out in ten minutes.
+            We sent an 8-digit code to <strong>{sentTo}</strong>. It runs out in ten minutes.
           </div>
           <Field key="code" label="Code" value={code} onChange={(e) => setCode(e.target.value)} required autoFocus
-            inputMode="numeric" autoComplete="one-time-code" pattern="\s*[0-9]{6}\s*" title="The 6 digits from the email" />
+            inputMode="numeric" autoComplete="one-time-code" pattern="\s*[0-9]{8}\s*" title="The 8 digits from the email" />
           <Say error={error} />
           <Button type="submit" disabled={busy} className="mt-5 w-full">{busy ? "Checking…" : "Log in"}</Button>
           <div className="mt-4 flex flex-wrap gap-3">

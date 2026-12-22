@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(54);
+select plan(57);
 
 -- ── People ──
 -- Signs someone up the way Supabase Auth does: an account, then a proven address.
@@ -49,20 +49,25 @@ insert into auth.users (id, instance_id, email) values ('00000000-0000-0000-0000
 select is((select count(*) from public.user_roles where user_id = '00000000-0000-0000-0000-0000000000c1'), 0::bigint, 'signing up with an address without proving it gives no role');
 
 -- ── Roles ──
+select private.assign_role(' Comm@test.example ', 'org_comm');
+select private.assign_role('money@test.example', 'finance');
+select private.assign_role('tab@test.example', 'tab');
+select private.assign_role('equity@test.example', 'equity');
+select is((select role from public.user_roles where user_id = :comm), 'org_comm', 'the backend can give a role to someone who has logged in');
+select throws_ok($$ select private.assign_role('nonsense', 'tab') $$, '22023', null, 'a role needs a real address');
+select private.assign_role('ben@test.example', 'tab');
+select private.remove_role('BEN@test.example', 'tab');
+select is_empty($$ select 1 from private.members where email = 'ben@test.example' $$, 'and take it away');
+select throws_ok($$ select private.remove_role('ben@test.example', 'tab') $$, '22023', null, 'taking away what is not there says so');
 select pg_temp.act(:boss);
-select lives_ok($$ select grant_role(' Comm@test.example ', 'org_comm') $$, 'super admin can give roles');
-select grant_role('money@test.example', 'finance');
-select grant_role('tab@test.example', 'tab');
-select grant_role('equity@test.example', 'equity');
-select throws_ok($$ select revoke_role('boss@test.example', 'super_admin') $$, '22023', null, 'the last super admin cannot be removed');
-select throws_ok($$ select grant_role('nonsense', 'tab') $$, '22023', null, 'a role needs a real address');
-select throws_ok($$ select private.assign_role('ana@test.example', 'super_admin') $$, '42501', null, 'the unchecked version is out of reach');
+select throws_ok($$ select private.assign_role('ana@test.example', 'super_admin') $$, '42501', null, 'not even a super admin can give a role from the website');
+select throws_ok($$ insert into role_invites (email, role) values ('x@test.example', 'super_admin') $$, '42501', null, 'nor leave one waiting');
+select throws_ok($$ insert into role_permissions (role, permission) values ('equity', 'audit.read') $$, '42501', null, 'nor widen what a role can do');
 select pg_temp.act(:comm);
-select throws_ok($$ select grant_role('comm@test.example', 'super_admin') $$, '42501', null, 'org comm cannot promote itself');
 select isnt_empty($$ select 1 from user_roles where role = 'finance' $$, 'org comm can see who has which role');
 select is_empty($$ select 1 from audit_log $$, 'org comm cannot read the audit log');
 select pg_temp.act(:ana);
-select throws_ok($$ select grant_role('ana@test.example', 'super_admin') $$, '42501', null, 'a participant cannot promote themselves');
+select throws_ok($$ select private.assign_role('ana@test.example', 'super_admin') $$, '42501', null, 'a participant cannot promote themselves');
 select throws_ok($$ insert into user_roles (user_id, role) values ('00000000-0000-0000-0000-0000000000b1', 'super_admin') $$, '42501', null, 'nor write to the table directly');
 select throws_ok($$ select set_registration_open(true) $$, '42501', null, 'nor open registration');
 
@@ -142,6 +147,8 @@ select throws_ok($$ delete from audit_log $$, '42501', null, 'which nobody can e
 select pg_temp.act(:boss, 'password');
 select is_empty($$ select 1 from registrations $$, 'a password login opens nothing, even for a super admin');
 reset role;
+update auth.users set email = 'thief@test.example' where id = :tabber;
+select is_empty($$ select 1 from public.user_roles where role = 'tab' $$, 'an account that moves to another address loses its roles');
 update auth.sessions set created_at = now() - interval '13 hours' where id = :boss;
 select pg_temp.act(:boss);
 select throws_ok($$ select my_access() $$, '28000', null, 'a session ends after 12 hours');

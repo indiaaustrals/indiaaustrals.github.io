@@ -57,10 +57,12 @@ codes. The site stays static: the browser talks to Supabase directly, and the
 database itself decides what each person may see or change. All of those rules are in
 `supabase/migrations/`; the pages only hide what someone could not use anyway.
 
-- **Logging in** takes a 6-digit code emailed each time. There are no passwords.
+- **Logging in** takes an 8-digit code emailed each time. There are no passwords.
   A login ends when the tab closes, on logging out, or after 12 hours.
 - **Roles** are bundles of permissions, in the `role_permissions` table. Code checks
   permissions, never role names.
+- **Admins** are added in the database, by email. The website cannot make one, not
+  even for a Super Admin, and nobody can sign up as one.
 - **Changes** go through database functions that check a permission. Decisions,
   payments, notes and role changes are written to the audit log.
 
@@ -80,13 +82,22 @@ database itself decides what each person may see or change. All of those rules a
    Google Workspace or similar), then raise the email rate limit to suit. Supabase's
    built-in email is for testing only: it sends a few an hour, to your own project team.
    Check that both the "Confirm signup" and "Magic link" templates show the code.
-4. Make the first Super Admin, in the SQL editor. They can add everyone else from `/admin`:
+4. Add the admins, in the SQL editor. Each one then logs in at `/admin` with a code,
+   like anyone else. It works before or after their first login:
 
    ```
    select private.assign_role('you@example.com', 'super_admin');
+   select private.assign_role('someone@example.com', 'org_comm');
+
+   select * from private.members;                                   -- who has what
+   select private.remove_role('someone@example.com', 'org_comm');   -- works at once
    ```
 
-5. In this repository's Settings → Secrets and variables → Actions → Variables, add
+   The roles are `super_admin`, `org_comm`, `finance`, `tab`, `equity`, `language`,
+   `ia_sa` and `content_admin`.
+
+5. In the settings of the repository that publishes the site (`indiaaustrals/indiaaustrals.github.io`,
+   not a fork of it), under Secrets and variables → Actions → Variables, add
    `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the
    project's API settings. Both are public. Never put the secret or service-role key here.
 6. Publish. Registration starts closed; open it from `/admin`.
@@ -139,8 +150,22 @@ With Docker running, `npx supabase start` gives you a local copy, and
 publishable key in `.env.local`. Login codes land in the local inbox at
 http://localhost:54324.
 
-Change the database only by adding a file to `supabase/migrations/`. A new table or
-function is open to the API until you revoke it, so copy the "Grants" section.
+Change the database only by adding a file to `supabase/migrations/`. New tables
+and functions start closed: turn on row-level security, add a policy, grant what the
+pages need, then list it in `supabase/tests/exposure.test.sql`, which fails otherwise.
+
+### Keeping it safe
+
+- Turn on two-factor login for everyone with access to the Supabase project, the
+  GitHub organisation, the SMTP account and the domain. Whoever holds those holds
+  everything, whatever the website does. Keep that list short.
+- An admin's inbox is their key. Use addresses with two-factor login, not shared ones.
+- Never turn off "Confirm email" in Supabase, and never put the secret or
+  service-role key on the website or in this repository.
+- Downloaded CSVs hold personal data and are outside all of this. Delete them after use.
+- `npm run build` adds a content security policy to every page (`scripts/csp.mjs`).
+  A new outside script, image or service has to be allowed there.
+- Decide when to delete registrations after the tournament, and do it.
 
 ## Design
 

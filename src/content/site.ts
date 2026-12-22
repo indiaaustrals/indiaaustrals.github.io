@@ -44,6 +44,7 @@ export const footerNav = [
     head: "Taking part",
     links: [
       { href: "/register", label: "Register" },
+      { href: "/register#round-1", label: "Dates" },
       { href: "/register#judges", label: "Judges" },
       { href: "/contact", label: "Contact" },
     ],

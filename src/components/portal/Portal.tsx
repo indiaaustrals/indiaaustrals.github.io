@@ -2,35 +2,37 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Band, H2 } from "@/components/Shell";
+import { registrationNotice } from "@/content/registration";
 import { contactEmail } from "@/content/site";
 import { call, readAll } from "@/lib/supabase";
 import {
-  byPosition, messageOf, paymentLabel, refOf, statusLabel, when,
-  type Participant, type Payment, type Registration, type Team,
+  messageOf, paymentLabel, refOf, statusLabel, when,
+  type Payment, type Registration,
 } from "@/lib/portal";
 import Gate, { type Access } from "./Gate";
 import RegistrationForm, { type Draft } from "./RegistrationForm";
-import TeamList from "./TeamList";
+import Requested from "./Requested";
 import { Say, Tag } from "./ui";
 
-type Loaded = { open: boolean; reg?: Registration; teams: Team[]; people: Participant[]; payment?: Payment };
+type Loaded = { open: boolean; reg?: Registration; payment?: Payment };
 
 export default function Portal() {
   return <Gate>{(access) => <Mine access={access} />}</Gate>;
 }
 
-const toDraft = ({ reg, teams, people }: Loaded): Draft => ({
+const toDraft = (reg?: Registration): Draft => ({
   institution: reg?.institution ?? "",
   country: reg?.country ?? "",
   contact_name: reg?.contact_name ?? "",
   contact_phone: reg?.contact_phone ?? "",
-  teams: teams.map((t) => ({ id: t.id, name: t.name, speakers: people.filter((p) => p.team_id === t.id) })),
-  judges: people.filter((p) => p.kind === "judge"),
+  teams: reg?.teams_requested ?? 1,
+  adjudicators: reg?.adjudicators_requested ?? 0,
+  observers: reg?.observers_requested ?? 0,
 });
 
 const explainStatus: Record<Registration["status"], string> = {
   draft: "Only you can see this. Submit it when it is ready.",
-  submitted: "We have your registration. We confirm your place once your payment arrives and is checked.",
+  submitted: "We have your request. We will email you your allocation of slots and an invoice; the dates are on the Register page.",
   changes_requested: "We need you to change something. Read the message, edit the form below and submit it again.",
   confirmed: "Your place at India Australs 2027 is confirmed.",
   rejected: "We could not accept this registration.",
@@ -48,15 +50,8 @@ function Mine({ access }: { access: Access }) {
         readAll<{ registration_open: boolean }>("settings", "id"),
         readAll<Registration>("registrations", "id", { owner_id: access.userId }),
       ]);
-      const mine = { registration_id: reg?.id ?? "" };
-      const [teams, people, [payment]] = reg
-        ? await Promise.all([
-            readAll<Team>("teams", "id", mine),
-            readAll<Participant>("participants", "id", mine),
-            readAll<Payment>("payments", "registration_id", mine),
-          ])
-        : [[], [], []];
-      setData({ open: settings.registration_open, reg, teams: teams.sort(byPosition), people: people.sort(byPosition), payment });
+      const [payment] = reg ? await readAll<Payment>("payments", "registration_id", { registration_id: reg.id }) : [];
+      setData({ open: settings.registration_open, reg, payment });
       setError("");
     } catch (e) {
       setError(messageOf(e));
@@ -67,7 +62,8 @@ function Mine({ access }: { access: Access }) {
 
   if (!data) return <Band>{error ? <Say error={error} /> : <div role="status">Loading…</div>}</Band>;
 
-  const { reg, open, teams, people, payment } = data;
+  const { reg, open, payment } = data;
+  const notice = registrationNotice(open, Date.now());
   const editable = reg ? reg.status === "changes_requested" || (reg.status === "draft" && open) : open;
 
   const save = async (draft: Draft, submit: boolean) => {
@@ -98,13 +94,13 @@ function Mine({ access }: { access: Access }) {
         </Band>
       )}
       <Band>
-        <Say error={error} ok={ok} />
+        {(error || ok) && <div className="mb-8"><Say error={error} ok={ok} /></div>}
         {editable ? (
-          <RegistrationForm key={reg?.id ?? "new"} initial={toDraft(data)} contactEmail={access.email} onEdit={() => setOk("")} onSave={save} />
+          <RegistrationForm key={reg?.id ?? "new"} initial={toDraft(reg)} contactEmail={access.email} onEdit={() => setOk("")} onSave={save} />
         ) : reg && reg.status !== "draft" ? (
           <>
-            <H2>Teams and judges</H2>
-            <TeamList teams={teams} people={people} />
+            <H2>What you requested</H2>
+            <Requested reg={reg} />
             <div className="mt-6 text-[14.5px]">
               Need to change something? Write to{" "}
               <a className="border-b border-navy/40" href={`mailto:${contactEmail}?subject=${encodeURIComponent(`Registration ${refOf(reg)}`)}`}>{contactEmail}</a>{" "}
@@ -112,8 +108,8 @@ function Mine({ access }: { access: Access }) {
             </div>
           </>
         ) : (
-          <H2 sub={reg ? "Your draft is saved, but you cannot submit it while registration is closed." : "You are logged in, so there is nothing more to do for now. The form appears here once registration opens."}>
-            Registration is not open
+          <H2 sub={`${notice.note ? `${notice.note}. ` : ""}${reg ? "Your draft is saved, but you cannot submit it while registration is closed." : "You are logged in, and the form appears here when registration opens."}`}>
+            {notice.title}
           </H2>
         )}
       </Band>

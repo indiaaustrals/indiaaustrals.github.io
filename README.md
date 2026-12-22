@@ -26,6 +26,7 @@ lists you can change without touching a page:
 | `people.ts` | All 33 people and every credit they hold |
 | `events.ts` | The 22 tournaments those credits point at |
 | `progress.ts` | The build log that fills the `/progress` page |
+| `registration.ts` | The registration dates, allocation rules and round notices |
 | `map.ts` | The 18 countries on the route map |
 | `visa.ts` | The visa checker's countries and the no-visa list |
 | `visa-portal.json` | Who can get an e-Visa or a visa on arrival — copied from the Indian visa portal by `python3 scripts/scrape-visa.py`; don't edit by hand |
@@ -48,7 +49,7 @@ Pages settings, then set `NEXT_PUBLIC_BASE_PATH` to an empty string in
 
 ## Registration and admin
 
-`/portal` is where a university registers its teams and judges. `/admin` is where
+`/portal` is where an institution requests its teams, adjudicators and observers. `/admin` is where
 the organisers review registrations, record payments and hand out roles. Both stay
 hidden until a database is connected.
 
@@ -100,7 +101,8 @@ database itself decides what each person may see or change. All of those rules a
    not a fork of it), under Secrets and variables → Actions → Variables, add
    `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the
    project's API settings. Both are public. Never put the secret or service-role key here.
-6. Publish. Registration starts closed; open it from `/admin`.
+6. Publish. Registration starts closed. The dates in `registration.ts` only change what the
+   pages say: someone has to open and close it in `/admin` at the right moment.
 
 ### Automatic emails
 

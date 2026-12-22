@@ -20,18 +20,11 @@ export type Registration = {
   contact_name: string;
   contact_email: string;
   contact_phone: string;
+  teams_requested: number;
+  adjudicators_requested: number;
+  observers_requested: number;
   review_message: string;
   submitted_at: string | null;
-};
-export type Team = { id: string; registration_id: string; position: number; name: string };
-export type Participant = {
-  id: string;
-  registration_id: string;
-  kind: "speaker" | "judge";
-  team_id: string | null;
-  position: number;
-  name: string;
-  email: string;
 };
 export type Payment = {
   registration_id: string;
@@ -57,5 +50,4 @@ export const paymentLabel: Record<PaymentStatus, string> = {
 export const refOf = (r: { number: number }) => `IA27-${String(r.number).padStart(3, "0")}`;
 export const when = (iso: string | null) =>
   iso ? new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "";
-export const byPosition = (a: { position: number }, b: { position: number }) => a.position - b.position;
 export const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e));

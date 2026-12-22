@@ -2,6 +2,7 @@ import Link from "next/link";
 import Rail from "./Rail";
 import Tiger from "./Tiger";
 import Countdown from "./Countdown";
+import { RegistrationLine } from "./RegisterHead";
 import { asset } from "@/lib/asset";
 import { site } from "@/content/site";
 
@@ -37,7 +38,7 @@ export default function Hero() {
         </p>
         <div className="mt-7 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
           <Link href="/register/" className="w-full max-w-xs bg-navy px-7 py-3 text-[14.5px] text-cream transition-colors duration-150 hover:bg-ink sm:w-auto">
-            How registration works
+            Register your institution
           </Link>
           <Link href="/people/" className="w-full max-w-xs border border-ink/30 px-7 py-3 text-[14.5px] transition-colors duration-150 hover:border-navy hover:bg-navy hover:text-cream sm:w-auto">
             See who is running it
@@ -51,7 +52,7 @@ export default function Hero() {
           {[
             ["Dates", site.datesLabel],
             ["Venue", `${site.venue}, ${site.city}`],
-            ["Registration", "Not open yet"],
+            ["Registration", <RegistrationLine key="r" />],
             ["Countdown", <Countdown key="c" />],
           ].map(([k, v], i) => (
             <div key={i} className="border-t border-ink/15 py-3 lg:border-t-0 lg:px-4 lg:first:pl-0">

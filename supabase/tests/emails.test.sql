@@ -32,8 +32,7 @@ select private.assign_role('money@test.example', 'finance');
 
 select pg_temp.act(:ana);
 select set_config('test.form', jsonb_build_object('institution', E'Uni\nAna', 'country', 'India', 'contact_name', 'Ana',
-  'teams', jsonb_build_array(jsonb_build_object('id', gen_random_uuid(), 'name', 'T', 'speakers',
-    (select jsonb_agg(jsonb_build_object('id', gen_random_uuid(), 'name', 'S')) from generate_series(1, 3)))))::text, true);
+  'teams', 1)::text, true);
 select set_config('test.reg', save_registration(current_setting('test.form')::jsonb, false)::text, true);
 reset role;
 select is_empty('select 1 from public.emails', 'saving a draft emails nobody');

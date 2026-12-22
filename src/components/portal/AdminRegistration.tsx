@@ -5,7 +5,7 @@ import { call, readAll } from "@/lib/supabase";
 import { messageOf, paymentLabel, refOf, statusLabel, when, type PaymentStatus, type Status } from "@/lib/portal";
 import type { Access } from "./Gate";
 import type { Row } from "./AdminRegistrations";
-import TeamList from "./TeamList";
+import Requested from "./Requested";
 import { Button, Field, inputClass, Say, Tag } from "./ui";
 
 type Note = { id: number; author_email: string; body: string; created_at: string };
@@ -26,7 +26,7 @@ const moves: Record<Status, { to: Status; label: string }[]> = {
 };
 
 export default function AdminRegistration({
-  row: { reg, teams, people, payment, duplicate },
+  row: { reg, payment, duplicate },
   access,
   onBack,
   onChange,
@@ -97,12 +97,10 @@ export default function AdminRegistration({
       </dl>
       <Say error={error} ok={ok} />
 
-      {access.can("participants.read") && (
-        <section className="mt-9 border-t border-ink/15 pt-6">
-          <h3 className="text-[1.4rem]">Teams and judges</h3>
-          <TeamList teams={teams} people={people} />
-        </section>
-      )}
+      <section className="mt-9 border-t border-ink/15 pt-6">
+        <h3 className="text-[1.4rem]">Requested</h3>
+        <Requested reg={reg} />
+      </section>
 
       {payment && access.can("payments.read") && (
         <section className="mt-9 border-t border-ink/15 pt-6">

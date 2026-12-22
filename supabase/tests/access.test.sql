@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(57);
+select plan(54);
 
 -- ── People ──
 -- Signs someone up the way Supabase Auth does: an account, then a proven address.
@@ -72,13 +72,9 @@ select throws_ok($$ insert into user_roles (user_id, role) values ('00000000-000
 select throws_ok($$ select set_registration_open(true) $$, '42501', null, 'nor open registration');
 
 -- ── Registering ──
-create function pg_temp.form(p_tag text, p_teams int, p_judges int) returns jsonb language sql as $$
+create function pg_temp.form(p_tag text, p_teams int, p_adjudicators int) returns jsonb language sql as $$
   select jsonb_build_object('institution', 'Uni ' || p_tag, 'country', 'India', 'contact_name', p_tag,
-    'teams', coalesce((select jsonb_agg(jsonb_build_object('id', md5(p_tag || 't' || t)::uuid, 'name', 'Team ' || t, 'speakers',
-      (select jsonb_agg(jsonb_build_object('id', md5(p_tag || 's' || t || s)::uuid, 'name', 'Speaker ' || s, 'email', '')) from generate_series(1, 3) s)))
-      from generate_series(1, p_teams) t), '[]'),
-    'judges', coalesce((select jsonb_agg(jsonb_build_object('id', md5(p_tag || 'j' || j)::uuid, 'name', 'Judge ' || j, 'email', ''))
-      from generate_series(1, p_judges) j), '[]'))
+    'teams', p_teams, 'adjudicators', p_adjudicators, 'observers', 2)
 $$;
 grant execute on function pg_temp.form(text, int, int) to public;
 
@@ -87,30 +83,31 @@ select pg_temp.act(:comm);
 select set_registration_open(true);
 select pg_temp.act(:ana);
 select lives_ok($$ select save_registration(pg_temp.form('ana', 3, 1), false) $$, 'a draft may be incomplete');
-select throws_ok($$ select save_registration(pg_temp.form('ana', 3, 1), true) $$, '22023', 'You need one judge for every team after your first.', 'N-1 judges');
-select throws_ok($$ select save_registration(pg_temp.form('ana', 0, 1), true) $$, '22023', 'Add at least one team.', 'at least one team');
-select throws_ok($$ select save_registration(jsonb_set(pg_temp.form('ana', 1, 0), '{teams,0,speakers,2,name}', '" "'), true) $$, '22023', 'Every team needs three named speakers.', 'three named speakers');
+select throws_ok($$ select save_registration(pg_temp.form('ana', 3, 1), true) $$, '22023', 'You need one adjudicator for every team after your first.', 'N-1 adjudicators');
+select throws_ok($$ select save_registration(pg_temp.form('ana', 0, 1), true) $$, '22023', 'Request at least one team.', 'at least one team');
+select throws_ok($$ select save_registration(pg_temp.form('ana', -1, 0), false) $$, '22023', null, 'no negative numbers');
 select pg_temp.act(:comm);
 select is_empty($$ select 1 from registrations $$, 'drafts are hidden from organisers');
-select is_empty($$ select 1 from teams $$, 'and so are their teams');
 select is_empty($$ select 1 from payments $$, 'and payments');
 select pg_temp.act(:ana);
 select lives_ok($$ select save_registration(pg_temp.form('ana', 2, 1), true) $$, 'a complete one can be submitted');
-select is((select count(*) from teams), 2::bigint, 'a team taken off the form is gone');
-select is((select count(*) from participants), 7::bigint, 'six speakers and a judge');
+select results_eq('select teams_requested::int, adjudicators_requested::int, observers_requested::int from registrations', 'values (2, 1, 2)', 'with the numbers asked for');
 select throws_ok($$ select save_registration(pg_temp.form('ana', 1, 0), true) $$, '22023', null, 'no edits once submitted');
 select throws_ok($$ update registrations set status = 'confirmed' $$, '42501', null, 'no confirming your own');
 select throws_ok($$ update payments set status = 'verified' $$, '42501', null, 'no verifying your own payment');
 
 select pg_temp.act(:ben);
 select is_empty($$ select 1 from registrations $$, 'participants cannot see each other');
-select is_empty($$ select 1 from participants $$, 'nor the people in them');
 select is_empty($$ select 1 from payments $$, 'nor payments');
 select is((select count(*) from profiles), 1::bigint, 'nor other accounts');
-select throws_ok($$ select save_registration(pg_temp.form('ana', 1, 0), false) $$, '22023', 'The form is out of date. Reload the page.', 'cannot take over a team by its id');
 
 reset role;
 select set_config('test.reg', (select id::text from public.registrations where owner_id = :ana), true);
+-- Names come with individual registration; the rules for who may see them are already in force.
+insert into public.participants (id, registration_id, kind, position, name) values (gen_random_uuid(), current_setting('test.reg')::uuid, 'judge', 1, 'J');
+select pg_temp.act(:ben);
+select is_empty($$ select 1 from participants $$, 'participants cannot see the people in other registrations');
+reset role;
 
 -- ── Committees see their part ──
 select pg_temp.act(:money);

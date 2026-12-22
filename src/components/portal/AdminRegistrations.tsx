@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { call, readAll } from "@/lib/supabase";
 import {
-  byPosition, messageOf, paymentLabel, refOf, statusLabel, when,
-  type Participant, type Payment, type Registration, type Status, type Team,
+  messageOf, paymentLabel, refOf, statusLabel, when,
+  type Payment, type Registration, type Status,
 } from "@/lib/portal";
 import { downloadCsv } from "@/lib/csv";
 import { H2 } from "@/components/Shell";
@@ -12,16 +12,10 @@ import type { Access } from "./Gate";
 import AdminRegistration from "./AdminRegistration";
 import { Button, Field, Say, Tag } from "./ui";
 
-export type Row = { reg: Registration; teams: Team[]; people: Participant[]; payment?: Payment; duplicate: boolean };
+export type Row = { reg: Registration; payment?: Payment; duplicate: boolean };
 
 const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const statuses: Status[] = ["submitted", "changes_requested", "confirmed", "rejected"];
-
-function groupBy<T extends { registration_id: string }>(items: T[]) {
-  const map = new Map<string, T[]>();
-  for (const i of items) map.set(i.registration_id, [...(map.get(i.registration_id) ?? []), i]);
-  return map;
-}
 
 export default function AdminRegistrations({ access }: { access: Access }) {
   const [rows, setRows] = useState<Row[]>();
@@ -32,28 +26,23 @@ export default function AdminRegistrations({ access }: { access: Access }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  const seesPeople = access.can("participants.read");
   const seesPayments = access.can("payments.read");
 
   const load = useCallback(async () => {
     try {
-      const [[settings], all, teams, people, payments] = await Promise.all([
+      const [[settings], all, payments] = await Promise.all([
         readAll<{ registration_open: boolean }>("settings", "id"),
         readAll<Registration>("registrations", "number"),
-        readAll<Team>("teams", "id"),
-        readAll<Participant>("participants", "id"),
         readAll<Payment>("payments", "registration_id"),
       ]);
       // An organiser's own draft comes back too, but it is not for review yet.
       const regs = all.filter((r) => r.status !== "draft");
-      const [teamsOf, peopleOf, paymentOf] = [groupBy(teams), groupBy(people), groupBy(payments)];
+      const paymentOf = new Map(payments.map((p) => [p.registration_id, p]));
       const names = regs.filter((r) => r.status !== "rejected").map((r) => plain(r.institution));
       setOpen(settings.registration_open);
       setRows(regs.map((reg) => ({
         reg,
-        teams: (teamsOf.get(reg.id) ?? []).sort(byPosition),
-        people: (peopleOf.get(reg.id) ?? []).sort(byPosition),
-        payment: paymentOf.get(reg.id)?.[0],
+        payment: paymentOf.get(reg.id),
         duplicate: reg.status !== "rejected" && names.filter((n) => n === plain(reg.institution)).length > 1,
       })));
       setError("");
@@ -83,20 +72,16 @@ export default function AdminRegistrations({ access }: { access: Access }) {
     (filter === "all" || reg.status === filter) &&
     plain(`${refOf(reg)} ${reg.institution} ${reg.country} ${reg.contact_name} ${reg.contact_email}`).includes(q));
 
-  const judges = (r: Row) => r.people.filter((p) => p.kind === "judge").length;
+  const total = (k: "teams_requested" | "adjudicators_requested" | "observers_requested") => shown.reduce((n, r) => n + r.reg[k], 0);
   const exportRegistrations = () => downloadCsv("registrations", shown.map((r) => ({
     Reference: refOf(r.reg), Status: statusLabel[r.reg.status], University: r.reg.institution, Country: r.reg.country,
     Contact: r.reg.contact_name, Email: r.reg.contact_email, Phone: r.reg.contact_phone, Submitted: r.reg.submitted_at,
-    ...(seesPeople && { Teams: r.teams.length, Judges: judges(r) }),
+    Teams: r.reg.teams_requested, Adjudicators: r.reg.adjudicators_requested, Observers: r.reg.observers_requested,
     ...(seesPayments && {
       Payment: r.payment && paymentLabel[r.payment.status], Amount: r.payment?.amount,
       Currency: r.payment?.currency, "Payment reference": r.payment?.reference,
     }),
   })));
-  const exportPeople = () => downloadCsv("people", shown.flatMap((r) => r.people.map((p) => ({
-    Reference: refOf(r.reg), Status: statusLabel[r.reg.status], University: r.reg.institution, Role: p.kind,
-    Team: r.teams.find((t) => t.id === p.team_id)?.name, Name: p.name, Email: p.email,
-  }))));
 
   return (
     <>
@@ -128,7 +113,7 @@ export default function AdminRegistrations({ access }: { access: Access }) {
               <table className="w-full min-w-[720px] text-left text-[14px]">
                 <thead>
                   <tr className="border-b border-ink/35">
-                    {["Reference", "University", "Status", ...(seesPeople ? ["Teams", "Judges"] : []), ...(seesPayments ? ["Payment"] : []), "Submitted"]
+                    {["Reference", "University", "Status", "Teams", "Adjudicators", "Observers", ...(seesPayments ? ["Payment"] : []), "Submitted"]
                       .map((h) => <th key={h} className="py-2 pr-4 font-medium">{h}</th>)}
                   </tr>
                 </thead>
@@ -141,7 +126,9 @@ export default function AdminRegistrations({ access }: { access: Access }) {
                         <div className="text-[13px] text-ink/70">{r.reg.country}{r.duplicate && " · Same university as another entry"}</div>
                       </td>
                       <td className="py-2.5 pr-4"><Tag strong={r.reg.status === "confirmed"}>{statusLabel[r.reg.status]}</Tag></td>
-                      {seesPeople && <><td className="py-2.5 pr-4">{r.teams.length}</td><td className="py-2.5 pr-4">{judges(r)}</td></>}
+                      <td className="py-2.5 pr-4">{r.reg.teams_requested}</td>
+                      <td className="py-2.5 pr-4">{r.reg.adjudicators_requested}</td>
+                      <td className="py-2.5 pr-4">{r.reg.observers_requested}</td>
                       {seesPayments && <td className="py-2.5 pr-4">{r.payment && paymentLabel[r.payment.status]}</td>}
                       <td className="whitespace-nowrap py-2.5">{when(r.reg.submitted_at)}</td>
                     </tr>
@@ -151,9 +138,13 @@ export default function AdminRegistrations({ access }: { access: Access }) {
             </div>
           )}
           {shown.length > 0 && (
+            <div className="mt-4 text-[14.5px]">
+              Requested in this list: {total("teams_requested")} teams, {total("adjudicators_requested")} adjudicators, {total("observers_requested")} observers.
+            </div>
+          )}
+          {shown.length > 0 && (
             <div className="mt-6 flex flex-wrap gap-3">
               <Button quiet onClick={exportRegistrations}>Download registrations (CSV)</Button>
-              {seesPeople && <Button quiet onClick={exportPeople}>Download people (CSV)</Button>}
             </div>
           )}
         </>

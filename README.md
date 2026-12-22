@@ -46,6 +46,64 @@ To move the site onto its own domain: add the domain in the repository's
 Pages settings, then set `NEXT_PUBLIC_BASE_PATH` to an empty string in
 `.github/workflows/deploy.yml`.
 
+## Registration and admin
+
+`/portal` is where a university registers its teams and judges. `/admin` is where
+the organisers review registrations, record payments and hand out roles. Both stay
+hidden until a database is connected.
+
+The database is **PostgreSQL, hosted by Supabase**, which also emails the login
+codes. The site stays static: the browser talks to Supabase directly, and the
+database itself decides what each person may see or change. All of those rules are in
+`supabase/migrations/`; the pages only hide what someone could not use anyway.
+
+- **Logging in** takes a 6-digit code emailed each time. There are no passwords.
+  A login ends when the tab closes, on logging out, or after 12 hours.
+- **Roles** are bundles of permissions, in the `role_permissions` table. Code checks
+  permissions, never role names.
+- **Changes** go through database functions that check a permission. Decisions,
+  payments, notes and role changes are written to the audit log.
+
+### Setting it up, once
+
+1. Create a project at supabase.com, in a region near Delhi such as Mumbai.
+2. Send it the tables, rules and login settings:
+
+   ```
+   npx supabase login
+   npx supabase link --project-ref <project ref>
+   npx supabase db push
+   npx supabase config push
+   ```
+
+3. In the dashboard, under Authentication, add your own SMTP server (Amazon SES,
+   Google Workspace or similar), then raise the email rate limit to suit. Supabase's
+   built-in email is for testing only: it sends a few an hour, to your own project team.
+   Check that both the "Confirm signup" and "Magic link" templates show the code.
+4. Make the first Super Admin, in the SQL editor. They can add everyone else from `/admin`:
+
+   ```
+   select private.assign_role('you@example.com', 'super_admin');
+   ```
+
+5. In this repository's Settings → Secrets and variables → Actions → Variables, add
+   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the
+   project's API settings. Both are public. Never put the secret or service-role key here.
+6. Publish. Registration starts closed; open it from `/admin`.
+
+Before taking real registrations, turn on a paid plan or another form of database
+backup, and practise restoring one.
+
+### Working on it
+
+With Docker running, `npx supabase start` gives you a local copy, and
+`npx supabase test db` checks who can see and do what. Put the local URL and
+publishable key in `.env.local`. Login codes land in the local inbox at
+http://localhost:54324.
+
+Change the database only by adding a file to `supabase/migrations/`. A new table or
+function is open to the API until you revoke it, so copy the "Grants" section.
+
 ## Design
 
 The palette, the leaping tiger and the poster grid come from the tournament's

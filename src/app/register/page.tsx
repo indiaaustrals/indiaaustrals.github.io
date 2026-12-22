@@ -1,4 +1,5 @@
-import { PageHead, Band, SubNav, H2, Prose } from "@/components/Shell";
+import { Band, SubNav, H2, Prose } from "@/components/Shell";
+import RegisterHead from "@/components/RegisterHead";
 import { contactEmail } from "@/content/site";
 import { softEmail } from "@/lib/softEmail";
 
@@ -24,10 +25,7 @@ const steps = [
 export default function Register() {
   return (
     <>
-      <PageHead
-        kicker="Register"
-        title="Registration is not open yet"
-      />
+      <RegisterHead />
       <SubNav items={sections} />
 
       <Band id="how">

@@ -20,7 +20,7 @@ export const rounds = [
   },
 ];
 
-export const registrationFee = "580 USD";
+export const registrationFee = "580 USD per person";
 
 /** What to tell people now, given whether the form is really open. */
 export function registrationNotice(open: boolean, now: number): { title: string; note: string } {

@@ -38,7 +38,7 @@ const cards = [
     kicker: "Chief Adjudication Panel",
     h: caps.map((c) => c.name.split(" ")[0]).join(" · "),
     p: caps.map((c) => c.country).join(" · "),
-    cta: "Contact the organising committee",
+    cta: "Contact the Chief Adjudication Panel",
     subject: "For the Chief Adjudication Panel",
   },
 ];

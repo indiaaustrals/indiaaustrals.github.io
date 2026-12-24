@@ -443,7 +443,7 @@ const slugify = (s: string) =>
 
 for (const a of advisors) {
   const slug = slugify(a.name);
-  people.push({ ...a, slug, group: "advisor", role: "Regional Advisor", photo: slug });
+  people.push({ ...a, slug, group: "advisor", role: "Regional Advisor", photo: slug === "minami-matsushima" ? "minami-matsushima-2" : slug });
 }
 
 export const personBySlug = Object.fromEntries(people.map((p) => [p.slug, p]));

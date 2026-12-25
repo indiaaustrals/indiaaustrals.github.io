@@ -61,6 +61,10 @@ export default function People() {
 
       <Band id="advisors" tone="cream">
         <Title>Our Advisors</Title>
+        <p className="mx-auto mt-2.5 max-w-[62ch] text-center">
+          Our network spans 18 countries and five regions, with 19 advisors on board. You can register regardless of whether we have an
+          advisor in your country.
+        </p>
         <nav aria-label="Advisors by region" className="mt-5 flex flex-wrap justify-center gap-2">
           {regions.map((r) => (
             <a key={r} href={`#${regionId(r)}`} className="inline-flex min-h-11 items-center rounded-full border border-navy/30 bg-paper px-4 font-display text-[14.5px] font-semibold text-navy transition-colors hover:bg-navy hover:text-paper">

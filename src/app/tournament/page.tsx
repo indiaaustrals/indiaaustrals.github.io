@@ -54,6 +54,14 @@ export default function Tournament() {
                 The <strong>Indian Debating League</strong>, in conjunction with the{" "}
                 <strong>IIT Delhi Debating Society</strong> is hosting the championship.
               </p>
+              <p>
+                Australs is governed by the Australasian Intervarsity Debating Association (AIDA).
+                You can read the{" "}
+                <a href="https://docs.google.com/document/d/10iUDk9MlmZr7GrZjU7bqsHeB2FUF3JiN8cTeuEvQFDU/preview" target="_blank" rel="noopener noreferrer">
+                  <strong>AIDA Constitution</strong>
+                </a>{" "}
+                here.
+              </p>
             </Prose>
           </div>
           <div className="grid grid-cols-2 gap-3 self-start">

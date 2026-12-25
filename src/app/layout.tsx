@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Analytics from "@/components/Analytics";
 import { site } from "@/content/site";
 
 // Fonts are kept in src/fonts (latin subset from Google Fonts, see scripts/fetch-fonts.py),
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

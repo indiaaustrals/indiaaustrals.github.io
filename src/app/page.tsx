@@ -4,7 +4,7 @@ import { asset } from "@/lib/asset";
 
 const pages = [
   { href: "/tournament", title: "The Tournament", text: "What Australs is, how it runs and who is hosting it.", img: "/img/photos/debsoc-2.webp", alt: "Members of the IIT Delhi Debating Society" },
-  { href: "/delhi", title: "Delhi", text: "The campus, the city and how to get here.", img: "/img/photos/red-fort.webp", alt: "The Red Fort in Delhi under a sunset sky" },
+  { href: "/delhi", title: "Delhi", text: "The campus, the hotel, the city and how to get here.", img: "/img/photos/red-fort.webp", alt: "The Red Fort in Delhi under a sunset sky" },
   { href: "/indian-circuit", title: "The Indian Circuit", text: "How debating grew in India, and its results at major championships.", img: "/img/photos/circuit-2.webp", alt: "An Indian contingent on stage with the national flag" },
   { href: "/people", title: "The People", text: "The Chief Adjudicators, the tab team, the Organising Committee and our advisors.", img: "", alt: "" },
 ];

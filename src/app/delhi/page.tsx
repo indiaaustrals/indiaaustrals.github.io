@@ -5,12 +5,13 @@ import { asset } from "@/lib/asset";
 
 export const metadata = {
   title: "Delhi",
-  description: "The venue, the city, getting around and getting to New Delhi for India Australs 2027.",
+  description: "The venue, the hotel, the city, getting around and getting to New Delhi for India Australs 2027.",
 };
 
 const sections = [
   { id: "about", label: "About Delhi" },
   { id: "venue", label: "The Venue" },
+  { id: "stay", label: "Accommodation" },
   { id: "getting-here", label: "Getting Here" },
   { id: "around", label: "Getting Around" },
   { id: "city", label: "The City" },
@@ -51,14 +52,44 @@ const credits = [
   ["Dharamshala", "Abhishekkanwar618", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:HPCA_Dharamshala.jpg"],
 ];
 
+/** Words on the cards that open the place in Google Maps, and what to search for. */
+const maps: Record<string, string> = {
+  "Hauz Khas": "Hauz Khas Fort, New Delhi",
+  "Qutub Minar": "Qutub Minar, New Delhi",
+  "Mehrauli Archaeological Park": "Mehrauli Archaeological Park, New Delhi",
+  "Lodhi Gardens": "Lodhi Garden, New Delhi",
+  "Lodhi Colony": "Lodhi Art District, Lodhi Colony, New Delhi",
+  "Humayun's Tomb": "Humayun's Tomb, New Delhi",
+  "Chandni Chowk": "Chandni Chowk, Delhi",
+  "Jama Masjid": "Jama Masjid, Delhi",
+  "Old Delhi": "Old Delhi, Delhi",
+  "Dilli Haat": "Dilli Haat INA, New Delhi",
+  "Majnu ka Tilla": "Majnu ka Tilla, Delhi",
+  "CR Park": "Chittaranjan Park, New Delhi",
+  "Agra": "Taj Mahal, Agra",
+  "Jaipur": "Hawa Mahal, Jaipur",
+  "Chandigarh": "Sukhna Lake, Chandigarh",
+  "Dharamshala": "Dharamshala, Himachal Pradesh",
+  "Manali": "Manali, Himachal Pradesh",
+};
+const names = new RegExp(`(${Object.keys(maps).join("|")})`);
+
+/** Turns the place names in a line into map links. `skip` is the card's own title, linked once already. */
+const withMaps = (text: string, skip = "") =>
+  text.split(names).map((t, i) =>
+    maps[t] && !skip.includes(t) ? (
+      <a key={i} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(maps[t])}`} target="_blank" rel="noopener noreferrer" title={`${t} on Google Maps`} className="underline decoration-gold decoration-2 underline-offset-4 hover:decoration-navy">{t}</a>
+    ) : t,
+  );
+
 const Cards = ({ items }: { items: string[][] }) => (
   <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
     {items.map(([h, p, img, alt]) => (
       <li key={h} className="card flex overflow-hidden sm:block">
         {img && <img src={asset(`/img/photos/${img}.webp`)} alt={alt} loading="lazy" className="w-[34%] shrink-0 object-cover sm:aspect-[4/3] sm:w-full" />}
         <div className="min-w-0 flex-1 px-4 py-3 sm:px-5 sm:py-4">
-          <h3 className="text-[17.5px] text-navy">{h}</h3>
-          <p className="mt-1.5 text-[16px]">{p}</p>
+          <h3 className="text-[17.5px] text-navy">{withMaps(h)}</h3>
+          <p className="mt-1.5 text-[16px]">{withMaps(p, h)}</p>
         </div>
       </li>
     ))}
@@ -68,7 +99,7 @@ const Cards = ({ items }: { items: string[][] }) => (
 export default function Delhi() {
   return (
     <>
-      <PageHead title="Delhi" lede="All debates are at IIT Delhi in Hauz Khas, in the south of the city." image="/img/photos/red-fort.webp" imageAlt="The Red Fort in Delhi under a sunset sky" />
+      <PageHead title="Delhi" lede="All debates are at IIT Delhi in Hauz Khas, in the south of the city. Participants stay at The Grand New Delhi, in Vasant Kunj." image="/img/photos/red-fort.webp" imageAlt="The Red Fort in Delhi under a sunset sky" />
       <SubNav items={sections} />
 
       <Band id="about" tone="cream">
@@ -114,6 +145,37 @@ export default function Delhi() {
         </div>
       </Band>
 
+      <Band id="stay" tone="cream">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+          <Carousel
+            label="Photos of The Grand New Delhi"
+            slides={[
+              { src: "/img/photos/grand-exterior-pool.webp", alt: "The Grand New Delhi seen across the pool and gardens", credit: "The Grand New Delhi", creditUrl: "https://www.thegrandnewdelhi.com/" },
+              { src: "/img/photos/grand-lobby.webp", alt: "The lobby at The Grand New Delhi", credit: "The Grand New Delhi", creditUrl: "https://www.thegrandnewdelhi.com/" },
+              { src: "/img/photos/grand-atrium-2.webp", alt: "The atrium restaurant at The Grand New Delhi, looking out to the garden", credit: "The Grand New Delhi", creditUrl: "https://www.thegrandnewdelhi.com/" },
+              { src: "/img/photos/grand-twin-room.webp", alt: "A twin room at The Grand New Delhi", credit: "The Grand New Delhi", creditUrl: "https://www.thegrandnewdelhi.com/" },
+              { src: "/img/photos/grand-pool-2.webp", alt: "The pool at The Grand New Delhi from above", credit: "The Grand New Delhi", creditUrl: "https://www.thegrandnewdelhi.com/" },
+              { src: "/img/photos/grand-aerial.webp", alt: "The Grand New Delhi and the green around it in Vasant Kunj, from the air", credit: "The Grand New Delhi", creditUrl: "https://www.thegrandnewdelhi.com/" },
+            ]}
+          />
+          <div className="order-first lg:order-none">
+            <H2>Accommodation</H2>
+            <Prose className="mt-4">
+              <p>
+                Participants will stay at{" "}
+                <a href="https://www.thegrandnewdelhi.com/" target="_blank" rel="noopener noreferrer"><strong>The Grand New Delhi</strong></a>{" "}
+                in Vasant Kunj, 20 minutes from both the airport and the debate venue, in twin-sharing rooms.
+              </p>
+              <p>
+                The hotel has a 24/7 cafe, a bar, a 25-metre outdoor pool, a 24/7 fitness centre, a luxury spa and room service.
+                It is close to the metro, and ride-hailing cabs arrive within minutes.
+              </p>
+              <p>The hotel also has an on-call medical officer and can cater to dietary restrictions.</p>
+            </Prose>
+          </div>
+        </div>
+      </Band>
+
       <Band tone="navy">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           <div id="getting-here">
@@ -142,7 +204,7 @@ export default function Delhi() {
       </Band>
 
       <Band id="city" tone="cream">
-        <H2>The City</H2>
+        <H2 sub="Tap a place name to open it on the map.">The City</H2>
         <Cards items={places} />
       </Band>
 

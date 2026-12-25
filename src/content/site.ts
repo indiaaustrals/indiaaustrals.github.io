@@ -16,6 +16,7 @@ export const nav = [
   { href: "/delhi", label: "Delhi" },
   { href: "/indian-circuit", label: "The Indian Circuit" },
   { href: "/people", label: "The People" },
+  { href: "/visa", label: "Visa" },
 ];
 
 /** Outside links. The constitution opens in reading view, not the editor. */

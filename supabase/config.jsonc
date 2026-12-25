@@ -1,0 +1,41 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Only what this project changes; everything else is Supabase's default.
+  "project_id": "india-australs",
+  "api": { "enabled": true, "schemas": ["public"], "max_rows": 1000 },
+  "db": { "major_version": 17 },
+  "functions": {
+    // The database calls this, not a logged-in person. It checks its own secret instead.
+    "send-emails": { "verify_jwt": false }
+  },
+  "auth": {
+    "enabled": true,
+    "site_url": "https://indiaaustrals.github.io",
+    "additional_redirect_urls": ["http://localhost:3000"],
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    "rate_limit": { "sign_in_sign_ups": 30, "token_verifications": 30 },
+    "email": {
+      "enabled": true,
+      // Must stay on: an address only counts as someone's once they typed the code sent to it.
+      "enable_confirmations": true,
+      "double_confirm_changes": true,
+      // One code a minute per address, valid for ten minutes.
+      "max_frequency": "60s",
+      "otp_length": 8,
+      "otp_expiry": 600,
+      // Two templates, one email: "confirmation" goes out the first time someone
+      // logs in, "magic_link" every time after that. Both carry the code, no link.
+      "template": {
+        "confirmation": {
+          "subject": "{{ .Token }} is your India Australs login code",
+          "content_path": "./supabase/templates/login-code.html"
+        },
+        "magic_link": {
+          "subject": "{{ .Token }} is your India Australs login code",
+          "content_path": "./supabase/templates/login-code.html"
+        }
+      }
+    }
+  }
+}

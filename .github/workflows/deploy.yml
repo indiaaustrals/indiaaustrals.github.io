@@ -29,9 +29,12 @@ jobs:
         with:
           enablement: true
       - run: npm ci
-      - run: npm run build
+      - run: node scripts/check-key.mjs && npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Both values end up in the public site. Saved as secrets or as variables, either works.
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
       - name: Stop GitHub stripping the _next folder
         run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3

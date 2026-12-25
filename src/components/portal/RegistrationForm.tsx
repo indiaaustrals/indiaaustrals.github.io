@@ -1,0 +1,120 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { registrationFee } from "@/content/registration";
+import { countries } from "@/content/visa";
+import { H2 } from "@/components/Shell";
+import { messageOf } from "@/lib/portal";
+import { Button, Field, Say } from "./ui";
+
+export type Draft = {
+  institution: string;
+  country: string;
+  contact_name: string;
+  contact_phone: string;
+  teams: number;
+  adjudicators: number;
+  observers: number;
+};
+
+// The visa list leaves India out, because Indians do not need one.
+const places = [...countries.map((c) => c.name), "India"].sort((a, b) => a.localeCompare(b));
+
+export default function RegistrationForm({
+  initial,
+  contactEmail,
+  onEdit,
+  onSave,
+}: {
+  initial: Draft;
+  contactEmail: string;
+  onEdit: () => void;
+  onSave: (draft: Draft, submit: boolean) => Promise<void>;
+}) {
+  // Numbers are kept as typed, so a box can be empty while someone is changing it.
+  const [draft, setDraft] = useState(() => ({
+    ...initial,
+    teams: String(initial.teams), adjudicators: String(initial.adjudicators), observers: String(initial.observers),
+  }));
+  const [dirty, setDirty] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+
+  const bind = (key: keyof Draft) => ({
+    value: draft[key],
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+      const { value } = e.target;
+      setDraft((d) => ({ ...d, [key]: value }));
+      setDirty(true);
+      setError("");
+      onEdit();
+    },
+  });
+  const needed = Math.max(0, Number(draft.teams) - 1);
+
+  const save = async (submit: boolean) => {
+    setBusy(true);
+    setError("");
+    setDirty(false);
+    try {
+      await onSave({
+        ...draft,
+        teams: Number(draft.teams), adjudicators: Number(draft.adjudicators), observers: Number(draft.observers),
+      }, submit);
+    } catch (e) {
+      setDirty(true);
+      setError(messageOf(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); void save(true); }}>
+      {/* While a save is on its way nothing can be typed, so nothing typed can be lost. */}
+      <fieldset disabled={busy} className="max-w-3xl space-y-10">
+        <section>
+          <H2 sub="One representative registers for the whole institution.">Your institution</H2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <Field label="Institution" required maxLength={200} {...bind("institution")} />
+            <Field label="Country" required list="places" maxLength={100} {...bind("country")} />
+            <datalist id="places">{places.map((c) => <option key={c} value={c} />)}</datalist>
+            <Field label="Your name" required maxLength={200} autoComplete="name" hint={`We write to you at ${contactEmail}`} {...bind("contact_name")} />
+            <Field label="Phone, with country code (optional)" type="tel" maxLength={40} autoComplete="tel" {...bind("contact_phone")} />
+          </div>
+        </section>
+
+        <section>
+          <H2 sub="Ask for what you want and are able to send. We do not need anyone's name yet.">What you are requesting</H2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+            <Field label="Teams" type="number" inputMode="numeric" min={1} max={100} step={1} required hint="Three speakers in each" {...bind("teams")} />
+            <Field label="Adjudicators" type="number" inputMode="numeric" min={0} max={200} step={1} required
+              hint={needed ? `At least ${needed}: one for every team after your first` : "Not required with one team"} {...bind("adjudicators")} />
+            <Field label="Observers" type="number" inputMode="numeric" min={0} max={200} step={1} required {...bind("observers")} />
+          </div>
+        </section>
+
+        <div className="border-t border-ink/15 pt-6">
+          <div className="max-w-[60ch] text-[14.5px] leading-[1.62]">
+            This is a request. What you receive depends on tournament capacity. The registration
+            fee is {registrationFee}. <Link href="/register/#allocation" className="border-b border-navy/40 hover:border-navy">How slots are allocated</Link>.
+            Once you submit, the form locks; we can reopen it if something needs to change.
+          </div>
+          <Say error={error} />
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button type="submit">{busy ? "Saving…" : "Submit registration"}</Button>
+            <Button quiet onClick={() => void save(false)}>Save draft</Button>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+  );
+}

@@ -4,7 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { nav, site } from "@/content/site";
+import { portalLive } from "@/lib/portal";
 import Tiger from "./Tiger";
+
+const links = portalLive ? [...nav, { href: "/portal", label: "Portal" }] : nav;
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -27,7 +30,7 @@ export default function Nav() {
         </Link>
 
         <nav className="ml-auto hidden items-stretch lg:flex" aria-label="Main">
-          {nav.map((n) => {
+          {links.map((n) => {
             const on = path === n.href || path.startsWith(`${n.href}/`);
             return (
               <Link
@@ -60,7 +63,7 @@ export default function Nav() {
 
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="border-t border-ink/15 lg:hidden">
-          {nav.map(
+          {links.map(
             (n) => (
               <Link
                 key={n.href}

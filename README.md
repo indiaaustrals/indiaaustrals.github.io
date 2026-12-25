@@ -24,7 +24,6 @@ lists you can change without touching a page:
 | `registration.ts` | Registration dates, fee, allocation rules and the Schedule 4 table |
 | `circuit.ts` | Results on The Indian Circuit |
 | `media.ts` | Articles in the "In the Media" section, with each outlet's logo |
-| `map.ts` | The 18 countries on the advisor map |
 | `visa.ts`, `visa-portal.json` | The visa checker on `/visa` |
 
 ## Publishing

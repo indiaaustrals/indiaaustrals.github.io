@@ -32,30 +32,6 @@ export const groupLabel: Record<Group, string> = {
 
 export const people: Person[] = [
   {
-    slug: "pranav-kagalkar",
-    name: "Pranav Kagalkar",
-    group: "cap",
-    role: "Chief Adjudicator",
-    country: "India",
-    region: "South Asia",
-    photo: "pranav-kagalkar",
-    bio: "Pranav is a lawyer and public policy master's student at the National University of Singapore. He has judged four World Universities Debating Championship Finals, chaired two Asian Debating Championship Finals, judged three Australs Championships and two Asian British Parliamentary Championship Finals. He has served as the Deputy Chief Adjudicator at the World Championship 2025 and the Asian British Parliamentary Championship 2022.",
-    credits: [
-      { event: "wudc", year: "2025", role: "Deputy Chief Adjudicator" },
-      { event: "abp", year: "2022", role: "Deputy Chief Adjudicator" },
-      { event: "wudc", year: "2021", role: "Finals Judge" },
-      { event: "wudc", year: "2022", role: "Finals Judge" },
-      { event: "wudc", year: "2023", role: "Finals Judge" },
-      { event: "wudc", year: "2026", role: "Finals Judge" },
-      { event: "uadc", year: "2023", role: "Finals Chair" },
-      { event: "uadc", year: "2025", role: "Finals Chair" },
-      { event: "australs", year: "2021", role: "Finals Judge" },
-      { event: "australs", year: "2025", role: "Finals Judge" },
-      { event: "abp", year: "2023", role: "Finals Judge" },
-      { event: "abp", year: "2025", role: "Finals Judge" },
-    ],
-  },
-  {
     slug: "ally-pitt",
     name: "Ally Pitt",
     group: "cap",
@@ -70,6 +46,30 @@ export const people: Person[] = [
       { event: "easters", year: "2025", role: "Champion, Best Speaker" },
       { event: "wudc", year: "2024", role: "Quarter Finals Judge" },
       { event: "wudc", year: "2022", role: "Quarter Finalist" },
+    ],
+  },
+  {
+    slug: "pranav-kagalkar",
+    name: "Pranav Kagalkar",
+    group: "cap",
+    role: "Chief Adjudicator",
+    country: "India",
+    region: "South Asia",
+    photo: "pranav-kagalkar",
+    bio: "Pranav is a lawyer and a Master in Public Policy Scholar at the National University of Singapore. He was a Deputy Chief Adjudicator at the World Universities Debating Championship 2025, the first Indian ever appointed to its Chief Adjudication Panel in the championship's 45-year history. He has judged four World Universities Debating Championship Finals, three Australs Finals and two Asian British Parliamentary Championship Finals, and chaired two Asian Debating Championship Finals. He was also a Deputy Chief Adjudicator at the Asian British Parliamentary Championship 2022.",
+    credits: [
+      { event: "wudc", year: "2025", role: "Deputy Chief Adjudicator" },
+      { event: "abp", year: "2022", role: "Deputy Chief Adjudicator" },
+      { event: "wudc", year: "2021", role: "Finals Judge" },
+      { event: "wudc", year: "2022", role: "Finals Judge" },
+      { event: "wudc", year: "2023", role: "Finals Judge" },
+      { event: "wudc", year: "2026", role: "Finals Judge" },
+      { event: "uadc", year: "2023", role: "Finals Chair" },
+      { event: "uadc", year: "2025", role: "Finals Chair" },
+      { event: "australs", year: "2021", role: "Finals Judge (two finals)" },
+      { event: "australs", year: "2025", role: "Finals Judge" },
+      { event: "abp", year: "2023", role: "Finals Judge" },
+      { event: "abp", year: "2025", role: "Finals Judge" },
     ],
   },
   {
@@ -135,7 +135,7 @@ export const people: Person[] = [
     country: "India",
     region: "South Asia",
     photo: "v-sayiram",
-    bio: "V Sayiram graduated from Delhi Technological University in 2024 with a degree in Electrical Engineering. On graduating, he joined Boston Consulting Group, where he spent two years as a Research Associate in the Operations practice, working for some of India's largest public and private-sector clients. He served as Deputy Chief Adjudicator at the 2025 Asian British Parliamentary Championships in Kuantan and was a Semifinalist (ESL) at the Panama World Universities Debating Championships.",
+    bio: "V Sayiram graduated from Delhi Technological University in 2024 with a degree in Electrical Engineering. On graduating, he joined Boston Consulting Group, where he spent two years as a Research Associate in the Operations practice, working for some of India's largest public and private-sector clients. He served as Deputy Chief Adjudicator at the Asian British Parliamentary Championship 2025 in Kuantan and was a Semifinalist (ESL) at the Panama World Universities Debating Championships.",
     credits: [
       { event: "abp", edition: "Kuantan", role: "Deputy Chief Adjudicator" },
       { event: "wudc", edition: "Panama", role: "ESL Semifinalist" },
@@ -223,7 +223,7 @@ export const people: Person[] = [
     country: "India",
     region: "South Asia",
     photo: "garvit-gosain",
-    bio: "Garvit is an engineer by trade with a degree in Computer Science from Vellore Institute of Technology. He was part of the team that won the 2026 Asian Championship in Bali. He currently works in the Capital Markets Technology sector as a product manager.",
+    bio: "Garvit is an engineer by trade with a degree in Computer Science from Vellore Institute of Technology. He was part of the team that won the Asian Championship 2026 in Bali. He currently works in the Capital Markets Technology sector as a product manager.",
     credits: [],
   },
   {
@@ -443,7 +443,7 @@ const slugify = (s: string) =>
 
 for (const a of advisors) {
   const slug = slugify(a.name);
-  people.push({ ...a, slug, group: "advisor", role: "Regional Advisor", photo: slug === "minami-matsushima" ? "minami-matsushima-2" : slug });
+  people.push({ ...a, slug, group: "advisor", role: "Regional Advisor", photo: slug });
 }
 
 export const personBySlug = Object.fromEntries(people.map((p) => [p.slug, p]));

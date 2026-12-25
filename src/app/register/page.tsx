@@ -1,19 +1,18 @@
 import { Band, SubNav, H2, Prose } from "@/components/Shell";
 import RegisterHead from "@/components/RegisterHead";
 import { contactEmail } from "@/content/site";
-import { judgeAllocation, registrationFee, round1, round2, teamAllocation, teamExample } from "@/content/registration";
+import { judgeAllocation, registrationFee, round1, teamAllocation, teamExample } from "@/content/registration";
 import { softEmail } from "@/lib/softEmail";
 
 export const metadata = {
   title: "Register",
   description:
-    "Registration for India Australs 2027: the dates for both rounds, the fee, how teams and judges are allocated and who can enter.",
+    "Registration for India Australs 2027: the dates, the fee, how teams and judges are allocated and who can enter.",
 };
 
 const sections = [
   { id: "round-1", label: "Round 1" },
   { id: "allocation", label: "Round 1 allocation" },
-  { id: "round-2", label: "Round 2" },
   { id: "fee", label: "Fee" },
   { id: "who", label: "Who can enter" },
   { id: "judges", label: "Judges" },
@@ -73,19 +72,6 @@ export default function Register() {
             <Steps items={judgeAllocation} />
           </div>
         </div>
-      </Band>
-
-      <Band id="round-2">
-        <H2>Round 2 timeline</H2>
-        <Timeline steps={round2} />
-        <h3 className="mt-9 text-[1.4rem]">How Round 2 slots are allocated</h3>
-        <Prose className="mt-3">
-          <p>
-            All team and judge slots in Round 2 are granted on a first-come, first-served basis.
-            Institutions must make sure they still meet the N&minus;1 requirement when they register for
-            additional slots.
-          </p>
-        </Prose>
       </Band>
 
       <Band id="fee" tone="navy">

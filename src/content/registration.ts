@@ -7,20 +7,13 @@ export const rounds = [
   {
     name: "Round 1",
     opens: "2026-12-25T12:00:00+05:30",
-    closes: "2027-01-20T23:59:59+05:30",
+    closes: "2026-12-31T23:59:59+05:30",
     opensLabel: "25 December 2026, 12.00 PM IST",
-    closesLabel: "20 January 2027, 23:59 IST",
-  },
-  {
-    name: "Round 2",
-    opens: "2027-03-16T12:00:00+05:30",
-    closes: "2027-04-10T23:59:59+05:30",
-    opensLabel: "16 March 2027, 12.00 PM IST",
-    closesLabel: "10 April 2027, 23:59 IST",
+    closesLabel: "31 December 2026, 23:59 IST",
   },
 ];
 
-export const registrationFee = "INR 54,000 per person";
+export const registrationFee = "INR 54,000 per participant";
 
 /** What to tell people now, given whether the form is really open. */
 export function registrationNotice(open: boolean, now: number): { title: string; note: string } {
@@ -61,16 +54,6 @@ export const round1: Step[] = [
     ],
   },
   { date: "Date to be announced", phase: "Phase 5", title: "Individual registration opens", text: ["More information will be posted in April."] },
-];
-
-export const round2: Step[] = [
-  { date: rounds[1].opensLabel, title: "Round 2 of institutional registration opens", text: [portal] },
-  { date: rounds[1].closesLabel, title: "Round 2 of institutional registration closes", text: [] },
-  {
-    date: "20 April 2027", title: "Allocations and invoices",
-    text: ["By this date, every institutional representative is emailed their Round 2 allocation of slots and an invoice for the payment deposit. The invoice says how to pay.", aida],
-  },
-  { date: "Date to be announced", title: "Individual registration opens", text: ["More information will be posted in May."] },
 ];
 
 export const teamAllocation = [

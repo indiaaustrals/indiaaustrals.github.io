@@ -32,7 +32,7 @@ const toDraft = (reg?: Registration): Draft => ({
 
 const explainStatus: Record<Registration["status"], string> = {
   draft: "Only you can see this. Submit it when it is ready.",
-  submitted: "We have your request. We will email you your allocation of slots and an invoice; the dates are on the Register page.",
+  submitted: "We have your request. We will email you your allocation of slots and an invoice; the dates are on the Registration page.",
   changes_requested: "We need you to change something. Read the message, edit the form below and submit it again.",
   confirmed: "Your place at India Australs 2027 is confirmed.",
   rejected: "We could not accept this registration.",

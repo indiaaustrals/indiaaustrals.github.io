@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { places, DELHI, project, MAP_W, MAP_H, WIN } from "@/content/map";
-import { people, regions } from "@/content/people";
+import { regions } from "@/content/people";
 
 const d = project(DELHI.lat, DELHI.lon);
 
@@ -30,10 +30,6 @@ function route(lat: number, lon: number) {
 }
 
 const routes = places.map((pl) => ({ ...pl, ...route(pl.lat, pl.lon) }));
-/** The advisors this tournament has in a given country. */
-const advisorsIn = (country: string) =>
-  people.filter((p) => p.group === "advisor" && (p.country ?? "").includes(country));
-
 export default function RouteMap({ tone = "navy" }: { tone?: "navy" | "paper" }) {
   const [active, setActive] = useState<string | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -55,8 +51,6 @@ export default function RouteMap({ tone = "navy" }: { tone?: "navy" | "paper" })
   const lats: number[] = [];
   for (let l = Math.floor(WIN.latMax / 20) * 20; l >= WIN.latMin; l -= 20) lats.push(l);
 
-  const shown = active ? places.filter((p) => p.region === active) : places;
-
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-center gap-1.5">
@@ -77,10 +71,10 @@ export default function RouteMap({ tone = "navy" }: { tone?: "navy" | "paper" })
         ))}
       </div>
 
-      <p className="mt-4 text-[12.5px] opacity-70 sm:hidden" aria-hidden="true">
+      <p className="mt-4 text-[15px] sm:hidden" aria-hidden="true">
         &larr; Swipe the map to see the Americas and Europe
       </p>
-      <div ref={scroller} className="-mx-4 mt-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:mt-5 sm:px-0 [&::-webkit-scrollbar]:hidden">
+      <div ref={scroller} className="-mx-5 mt-2 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:mt-5 sm:px-0 [&::-webkit-scrollbar]:hidden">
         <svg
           viewBox={`0 0 ${MAP_W} ${MAP_H}`}
           className="w-full min-w-[680px]"
@@ -130,7 +124,7 @@ export default function RouteMap({ tone = "navy" }: { tone?: "navy" | "paper" })
                 textAnchor={r.flip ? "end" : "start"}
                 fill={line}
                 fillOpacity="0.88"
-                fontSize="12.5"
+                fontSize="14"
                 fontFamily="var(--font-sans)"
               >
                 {r.name}
@@ -147,36 +141,14 @@ export default function RouteMap({ tone = "navy" }: { tone?: "navy" | "paper" })
               textAnchor="middle"
               fill={hub}
               fontSize="13"
-              fontFamily="var(--font-plex-mono), monospace"
-              letterSpacing="3"
+              fontFamily="var(--font-display)"
+              letterSpacing="1.5"
             >
               NEW DELHI
             </text>
           </g>
         </svg>
       </div>
-
-      <ul className="mt-6 grid gap-x-6 border-t border-current/15 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((pl) => {
-          const who = advisorsIn(pl.name);
-          const body = (
-            <>
-              <span className="flex items-baseline justify-between gap-3">
-                <span className="text-[14.5px]">{pl.name}</span>
-                <span className="datum dim text-[11.5px] opacity-74">{pl.region}</span>
-              </span>
-              <span className="dim mt-0.5 block text-[13px] opacity-72">
-                {who.length ? who.map((w) => w.name).join(", ") : "No advisor listed yet"}
-              </span>
-            </>
-          );
-          return (
-            <li key={pl.name}>
-              <span className="block border-b border-current/15 py-2.5">{body}</span>
-            </li>
-          );
-        })}
-      </ul>
     </div>
   );
 }

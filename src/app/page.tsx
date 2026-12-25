@@ -1,87 +1,50 @@
 import Link from "next/link";
-import Image from "next/image";
 import Hero from "@/components/Hero";
-import RouteMap from "@/components/RouteMap";
-import PersonCard from "@/components/PersonCard";
-import { Band, H2, Prose } from "@/components/Shell";
 import { asset } from "@/lib/asset";
-import { people } from "@/content/people";
 
-const core = people.filter((p) => p.group === "cap");
-const tab = people.filter((p) => p.group === "tab");
+const pages = [
+  { href: "/tournament", title: "The Tournament", text: "What Australs is, how it runs and who is hosting it.", img: "/img/photos/debsoc-2.webp", alt: "Members of the IIT Delhi Debating Society" },
+  { href: "/delhi", title: "Delhi", text: "The campus, the city and how to get here.", img: "/img/photos/red-fort.webp", alt: "The Red Fort in Delhi under a sunset sky" },
+  { href: "/indian-circuit", title: "The Indian Circuit", text: "How debating grew in India, and its results at major championships.", img: "/img/photos/circuit-2.webp", alt: "An Indian contingent on stage with the national flag" },
+  { href: "/people", title: "The People", text: "The Chief Adjudicators, the tab team, the Organising Committee and our advisors.", img: "", alt: "" },
+];
+const cas = ["pranav-kagalkar", "ally-pitt", "sunghyun-park"];
 
 export default function Home() {
   return (
     <>
       <Hero />
 
-      <Band tone="navy">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-14">
-          <div>
-            <H2 sub="Nineteen advisors in eighteen countries are telling their circuits about Delhi. Each dot is one of them.">
-              The network
-            </H2>
-            <Link href="/tournament/#reach" className="mt-5 inline-block border-b border-gold/50 pb-0.5 text-[14.5px] text-gold hover:border-gold">
-              More on the tournament
-            </Link>
-          </div>
-          <RouteMap />
+      <section className="bg-paper">
+        <div className="mx-auto max-w-[1180px] px-5 py-12 lg:py-16">
+          <h2 className="max-w-[24ch] text-[clamp(1.5rem,3vw,2rem)] text-navy">Australs Comes to India</h2>
+          <p className="mt-3 max-w-[62ch]">
+            Australs is the annual debating championship for universities across the Asia Pacific. It has run since
+            1975, and in 2027 India hosts it for the first time.
+          </p>
+          <ul className="mt-7 grid grid-cols-2 gap-3 sm:gap-5">
+            {pages.map((p) => (
+              <li key={p.href}>
+                <Link href={p.href} className="card group flex h-full flex-col overflow-hidden">
+                  {p.img ? (
+                    <img src={asset(p.img)} alt={p.alt} className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]" />
+                  ) : (
+                    <span className="grid aspect-[4/3] grid-cols-3 sm:aspect-[16/9]">
+                      {cas.map((c) => <img key={c} src={asset(`/img/portraits/${c}.webp`)} alt="" className="h-full min-h-0 w-full object-cover object-top" />)}
+                    </span>
+                  )}
+                  <span className="block px-3 py-3 sm:px-5 sm:py-4">
+                    <span className="flex items-center justify-between font-display text-[15px] font-semibold leading-tight text-navy sm:text-[20px]">
+                      {p.title} <span aria-hidden="true" className="hidden transition-transform sm:inline duration-150 group-hover:translate-x-1">→</span>
+                    </span>
+                    <span className="mt-1 hidden sm:block">{p.text}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-      </Band>
-
-      <Band tone="cream">
-        <H2 sub="Three chief adjudicators from India, Australia and South Korea, and a tab team led by Jemma Griffin, who ran the tab at Australs 2026.">
-          The team
-        </H2>
-        <div className="mt-8 grid gap-7 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
-          {core.concat(tab).map((p) => (
-            <PersonCard key={p.slug} p={p} size="md" showBio={false} />
-          ))}
-        </div>
-        <Link href="/people/" className="mt-8 inline-block border-b border-navy/40 pb-0.5 text-[14.5px] text-navy hover:border-navy">
-          All {people.length} people
-        </Link>
-      </Band>
-
-      <Band>
-        <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-          <div>
-            <H2 sub="Australs 2027 will be hosted at IIT Delhi, Hauz Khas.">
-              Delhi in late June
-            </H2>
-            <Prose className="mt-6">
-              <p>
-                Temperatures at the time shall range between 35 and 40 degrees celsius, with monsoon
-                typically breaking over the city during the week. All debating rooms are
-                air-conditioned. We recommend participants to carry their own water bottles and
-                umbrellas given the weather conditions.
-              </p>
-            </Prose>
-            <ul className="mt-7 border-t border-ink/15">
-              {[
-                ["The venue", "Lecture theatres and the auditorium at IIT Delhi", "/delhi/#venue"],
-                ["Accommodation", "The Grand New Delhi, in Vasant Kunj", "/delhi/#stay"],
-                ["The city", "Nine things to do on a free morning", "/delhi/#city"],
-                ["Getting here", "The airport, and getting from it to the hotel", "/delhi/#getting-here"],
-                ["Visas", "How to get your Indian visa", "/visa/"],
-                ["In the news", "Australs 2027 in the press", "/media/"],
-              ].map(([h, p, href]) => (
-                <li key={h}>
-                  <Link href={href} className="rec grid gap-x-5 px-2 py-2.5 sm:grid-cols-[minmax(0,10rem)_1fr]">
-                    <span className="text-[14.5px]">{h}</span>
-                    <span className="dim text-[13px] opacity-80">{p}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="grid grid-cols-2 gap-3 self-start">
-            <Image src={asset("/img/photos/iitd-main-building-2.webp")} alt="The main building at IIT Delhi" width={1400} height={1050} className="box aspect-[3/4] w-full object-cover p-1" unoptimized />
-            <Image src={asset("/img/photos/grand-exterior-pool.webp")} alt="The Grand New Delhi seen across the pool" width={1400} height={933} className="box mt-8 aspect-[3/4] w-full object-cover p-1" unoptimized />
-          </div>
-        </div>
-      </Band>
-
+      </section>
     </>
   );
 }

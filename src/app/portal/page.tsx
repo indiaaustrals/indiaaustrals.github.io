@@ -6,7 +6,7 @@ export const metadata = { title: "Your registration", robots: { index: false } }
 export default function Page() {
   return (
     <>
-      <PageHead kicker="Portal" title="Your registration" />
+      <PageHead title="Your Registration" />
       <Portal />
     </>
   );

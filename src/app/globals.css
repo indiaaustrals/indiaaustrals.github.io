@@ -6,12 +6,12 @@
   --color-slate: #8e9eba;
   --color-gold: #e1c379;
   --color-cream: #f9e6d4;
-  --color-paper: #f6ede1;
-  --color-paper-2: #efe4d5;
+  --color-paper: #fffaf4;
+  --color-paper-2: #f9e6d4;
 
-  --font-display: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-cinzel), "Trajan Pro", Georgia, serif;
+  --font-sans: var(--font-inria), Georgia, serif;
+  --font-mono: var(--font-inria), Georgia, serif;
 }
 
 :root {
@@ -23,14 +23,14 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 7.6rem; }
 
   body {
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 15px;
-    line-height: 1.58;
+    font-size: 17px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -39,19 +39,11 @@
   a[href^="mailto:"], a[href^="http"] { overflow-wrap: anywhere; }
   html, body { overflow-x: clip; }
 
-  /* Body copy is justified site-wide. Hyphenation keeps narrow phone columns from opening wide gaps.
-     Utilities (text-center etc.) sit in a later layer, so they still win where set. */
-  p, li, dd, blockquote, figcaption {
-    text-align: justify;
-    text-justify: inter-word;
-    text-wrap: pretty;
-    -webkit-hyphens: auto;
-    hyphens: auto;
-  }
+  p, li, dd, blockquote, figcaption { text-wrap: pretty; }
   /* Never hyphenate links: a broken email must not look like it has a dash in it. */
   p a, li a, dd a { -webkit-hyphens: manual; hyphens: manual; }
 
-  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.06; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; letter-spacing: 0.02em; }
 
   /* Paper grain, laid once under a section. */
   .grain::before {
@@ -66,12 +58,10 @@
 
   /* The three marks every poster carries. Now also the data face. */
   .rail {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.22em;
-    text-indent: 0.22em;
-    text-transform: uppercase;
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
   }
   .datum { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   .wordmark { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.1em; text-indent: 0.1em; }
@@ -117,12 +107,10 @@
   .on-navy .rec::after { color: var(--color-navy); }
 
   .chip {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 15px;
     border: 1px solid var(--rule-2);
-    padding: 5px 9px;
+    border-radius: 999px;
+    padding: 7px 14px;
     transition: background-color var(--tap), color var(--tap), border-color var(--tap);
     cursor: pointer;
   }
@@ -158,3 +146,25 @@
 /* Visa checker: the answer card slides up, the verdict lands like a stamp. */
 @keyframes visa-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes visa-stamp { from { opacity: 0; transform: rotate(-6deg) scale(1.6); } to { opacity: 1; transform: rotate(-6deg) scale(1); } }
+
+/* Brand surfaces, shared with the DCA portal. */
+.map-navy { background: var(--color-navy) var(--tex) center / cover; }
+.map-paper { background: var(--color-cream) var(--tex) center / 900px auto; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0.6rem 1.5rem; border-radius: 999px;
+  font-family: var(--font-display); font-weight: 600; font-size: 15px; letter-spacing: 0.04em; line-height: 1.25; text-align: center;
+  border: 2px solid var(--color-navy); background: var(--color-navy); color: var(--color-cream);
+  transition: background-color var(--tap), color var(--tap), border-color var(--tap);
+}
+.btn:hover { background: var(--color-ink); border-color: var(--color-ink); }
+.btn-gold { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-ink); }
+.btn-gold:hover { background: #ecd393; border-color: #ecd393; }
+.btn-line { background: transparent; color: var(--color-navy); }
+.btn-line:hover { background: rgba(31, 57, 105, 0.08); border-color: var(--color-navy); }
+.btn-light { background: transparent; border-color: var(--color-cream); color: var(--color-cream); }
+.btn-light:hover { background: rgba(249, 230, 212, 0.14); border-color: var(--color-cream); }
+.card { background: var(--color-paper); border: 1px solid rgba(31, 57, 105, 0.18); border-radius: 10px; box-shadow: 0 1px 2px rgba(20, 37, 68, 0.08), 0 8px 24px rgba(20, 37, 68, 0.08); }
+@keyframes turn { to { transform: rotate(360deg); } }
+.sun-turn { animation: turn 140s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .sun-turn { animation: none; } }

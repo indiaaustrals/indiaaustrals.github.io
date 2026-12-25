@@ -2,79 +2,75 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
-import { portalLive } from "@/lib/portal";
-import Tiger from "./Tiger";
+import { asset } from "@/lib/asset";
+import Social from "./Social";
 
-const links = portalLive ? [...nav, { href: "/portal", label: "Portal" }] : nav;
+/** Registration is the gold button, so it is left out of the plain links. */
+const pages = nav.filter((n) => n.href !== "/register");
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const path = usePathname();
+  const on = (href: string) => path === href || path.startsWith(`${href}/`);
+
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    addEventListener("keydown", esc);
+    return () => removeEventListener("keydown", esc);
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/15 bg-paper/95 backdrop-blur">
-      <div className="mx-auto flex max-w-[1180px] items-stretch gap-4 px-4">
-        <Link
-          href="/"
-          className="flex shrink-0 items-center gap-2 py-2.5"
-          aria-label={`${site.name}, home`}
-        >
-          <Tiger tone="navy" width={40} priority />
-          <span className="wordmark text-[11.5px] leading-[1.12] text-ink">
-            INDIA
+    <header className="on-navy sticky top-0 z-40 border-b-4 border-cream bg-navy text-cream">
+      <div className="mx-auto flex h-[60px] max-w-[1180px] items-center gap-4 px-4">
+        <Link href="/" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-3" aria-label={`${site.name}, home`}>
+          <img src={asset("/img/brand/tiger.webp")} alt="" width={72} height={39} />
+          <span className="font-display text-[14px] font-semibold leading-[1.15] tracking-[0.06em]">
+            <span className="text-gold">India</span>
             <br />
-            AUSTRALS
+            Australs
           </span>
         </Link>
 
-        <nav className="ml-auto hidden items-stretch lg:flex" aria-label="Main">
-          {links.map((n) => {
-            const on = path === n.href || path.startsWith(`${n.href}/`);
-            return (
-              <Link
-                key={n.href}
-                href={n.href}
-                aria-current={on ? "page" : undefined}
-                className={`flex items-center border-b-2 px-3.5 text-[13.5px] transition-colors duration-150 ${
-                  on
-                    ? "border-navy text-navy"
-                    : "border-transparent text-ink/75 hover:border-ink/30 hover:text-ink"
-                }`}
-              >
-                {n.label}
-              </Link>
-            );
-          })}
+        <nav className="ml-auto hidden items-center gap-7 lg:flex" aria-label="Main">
+          {pages.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              aria-current={on(n.href) ? "page" : undefined}
+              className={`border-b-2 py-1.5 font-display text-[14.5px] font-semibold tracking-[0.03em] transition-colors duration-150 ${on(n.href) ? "border-gold text-gold" : "border-transparent hover:text-gold"}`}
+            >
+              {n.label}
+            </Link>
+          ))}
+          <Link href="/register" className="btn btn-gold !min-h-10 !px-5 !py-1">Registration</Link>
         </nav>
-
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-nav"
-          className="ml-auto self-center border border-ink/30 px-3 py-1.5 text-[13px] lg:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="ml-auto grid h-12 w-12 place-items-center text-gold lg:hidden"
         >
-          {open ? "Close" : "Menu"}
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+            {open ? <path d="M6 6l16 16M22 6L6 22" /> : <path d="M3 7h22M3 14h22M3 21h22" />}
+          </svg>
         </button>
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="border-t border-ink/15 lg:hidden">
-          {links.map(
-            (n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                onClick={() => setOpen(false)}
-                className="rec px-4 py-3 text-[15px]"
-              >
-                {n.label}
-              </Link>
-            ),
-          )}
+        <nav id="mobile-nav" aria-label="Main" className="absolute inset-x-0 top-full h-[calc(100dvh-56px)] overflow-y-auto bg-navy px-6 pb-10 pt-4 lg:hidden">
+          {[{ href: "/", label: "Home" }, ...pages].map((n) => (
+            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block border-b border-cream/20 py-4 font-display text-[21px] font-semibold">
+              {n.label}
+            </Link>
+          ))}
+          <Link href="/register" onClick={() => setOpen(false)} className="btn btn-gold mt-8 w-full">Registration</Link>
+          <Social className="mt-9 justify-center text-gold" />
         </nav>
       )}
     </header>

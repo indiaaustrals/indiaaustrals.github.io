@@ -4,66 +4,33 @@ export const site = {
   city: "New Delhi",
   cityCode: "DEL",
   venue: "IIT Delhi",
-  hotel: "The Grand New Delhi",
   start: "2027-06-27",
   end: "2027-07-04",
-  datesLabel: "27 June – 4 July 2027",
+  datesLabel: "June 27 – July 4, 2027",
   partners: ["Indian Debating League", "IIT Delhi Debating Society"],
 };
 
 export const nav = [
-  { href: "/tournament", label: "Tournament" },
-  { href: "/people", label: "People" },
+  { href: "/tournament", label: "The Tournament" },
+  { href: "/register", label: "Registration" },
   { href: "/delhi", label: "Delhi" },
-  { href: "/visa", label: "Visa" },
-  { href: "/media", label: "In the news" },
-  { href: "/register", label: "Register" },
-  { href: "/contact", label: "Contact" },
+  { href: "/indian-circuit", label: "The Indian Circuit" },
+  { href: "/people", label: "The People" },
 ];
 
-export const footerNav = [
-  {
-    head: "The tournament",
-    links: [
-      { href: "/tournament", label: "Australs" },
-      { href: "/tournament#organisers", label: "Organisers" },
-      { href: "/media", label: "In the news" },
-    ],
-  },
-  {
-    head: "Coming to Delhi",
-    links: [
-      { href: "/delhi#venue", label: "IIT Delhi" },
-      { href: "/delhi#stay", label: "Accommodation" },
-      { href: "/delhi#city", label: "The City" },
-      { href: "/delhi#getting-here", label: "Getting here" },
-      { href: "/visa", label: "Visa" },
-    ],
-  },
-  {
-    head: "Registrations & Participation",
-    links: [
-      { href: "/register", label: "Register" },
-      { href: "/register#round-1", label: "Dates" },
-      { href: "/register#judges", label: "Judges" },
-      { href: "/contact", label: "Contact" },
-    ],
-  },
-  {
-    head: "People",
-    links: [
-      { href: "/people", label: "Chief Adjudication Panel" },
-      { href: "/people", label: "Tabulation team" },
-      { href: "/people", label: "Organising committee" },
-      { href: "/people", label: "Advisors" },
-    ],
-  },
+/** Outside links. The constitution opens in reading view, not the editor. */
+export const links = {
+  dcaPortal: "https://dcaapps.indiaaustrals2027.workers.dev",
+  dcaGuide: "https://dcaapps.indiaaustrals2027.workers.dev/guide",
+  aida: "https://www.australasiandebating.com",
+  constitution: "https://docs.google.com/document/d/10iUDk9MlmZr7GrZjU7bqsHeB2FUF3JiN8cTeuEvQFDU/preview",
+};
+export const social = [
+  { name: "Facebook", href: "https://www.facebook.com/share/1GDmD1UAXK/" },
+  { name: "Instagram", href: "https://www.instagram.com/indiaaustrals/" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/india-australs-2027/" },
 ];
+/** The DCA section on the home page disappears by itself after this moment. */
+export const dcaCloses = "2027-01-10T23:59:59+05:30";
 
-/**
- * Where the "tell me when registration opens" form posts.
- * Paste a Google Form's formResponse URL here and the form goes live;
- * leave it blank and the page says so honestly instead of pretending.
- */
-export const interestForm = { action: "", nameField: "", emailField: "", instField: "" };
 export const contactEmail = "indiaaustrals@indiandebatingleague.com";

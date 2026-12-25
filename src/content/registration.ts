@@ -8,13 +8,13 @@ export const rounds = [
     name: "Round 1",
     opens: "2026-12-25T12:00:00+05:30",
     closes: "2026-12-31T23:59:59+05:30",
-    opensLabel: "25 December 2026, 12.00 PM IST",
-    closesLabel: "31 December 2026, 23:59 IST",
+    opensLabel: "December 25, 2026, 12:00 PM IST",
+    closesLabel: "December 31, 2026, 11:59 PM IST",
   },
 ];
 
-export const registrationFee = "INR 54,000 per participant";
-export const observerFee = "INR 60,000 per observer";
+export const registrationFee = "54,000 INR per participant";
+export const observerFee = "60,000 INR per observer";
 
 /** What to tell people now, given whether the form is really open. */
 export function registrationNotice(open: boolean, now: number): { title: string; note: string } {
@@ -43,15 +43,15 @@ export const round1: Step[] = [
   },
   { date: rounds[0].closesLabel, title: "Round 1 of institutional registration closes", text: [] },
   {
-    date: "15 February 2027", phase: "Phase 2", title: "Allocations and invoices",
+    date: "February 15, 2027", phase: "Phase 2", title: "Allocations and invoices",
     text: ["By this date, every institutional representative is emailed their initial allocation of slots and an invoice. The invoice says how to pay."],
   },
-  { date: "1 March 2027", phase: "Phase 3", title: "AIDA Affiliation Fee due", text: [aida] },
+  { date: "March 1, 2027", phase: "Phase 3", title: "AIDA Affiliation Fee due", text: [aida] },
   {
-    date: "5 March 2027", phase: "Phase 4", title: "Re-allocation",
+    date: "March 5, 2027", phase: "Phase 4", title: "Re-allocation",
     text: [
       "Once payments for slots are assessed, teams and adjudicators are re-allocated if institutions have dropped spots and it is required.",
-      "If institutions drop teams after this point, further teams are offered on a rolling basis. Full payment is then due within 7 days or on 15 March 2027, whichever is sooner.",
+      "If institutions drop teams after this point, further teams are offered on a rolling basis. Full payment is then due within 7 days or on March 15, 2027, whichever is sooner.",
     ],
   },
   { date: "Date to be announced", phase: "Phase 5", title: "Individual registration opens", text: ["More information will be posted in April."] },
@@ -75,4 +75,14 @@ export const judgeAllocation = [
   "The list is randomised to form the priority list. This is the same priority list as for teams.",
   "N−1 adjudicators are allocated at the same time as teams, in numbers that let institutions meet their N−1 commitments.",
   "Adjudicator spots requested beyond N−1 are allocated one at a time down the priority list, subject to tournament capacity, until every request is satisfied or all available adjudicator spots are filled.",
+];
+
+/** Schedule 4 of the AIDA Constitution, as published on October 10, 2026. */
+export const schedule4 = [
+  [1, 0, 3, 1, 1],
+  [2, 1, 7, 2, 3],
+  [3, 2, 11, 3, 4],
+  [4, 3, 15, 3, 5],
+  [5, 4, 19, 3, 7],
+  [6, 5, 23, 3, 8],
 ];

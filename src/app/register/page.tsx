@@ -1,36 +1,30 @@
-import { Band, SubNav, H2, Prose } from "@/components/Shell";
+import { Band, SubNav, H2, Prose, Fold, Out } from "@/components/Shell";
 import RegisterHead from "@/components/RegisterHead";
-import { contactEmail } from "@/content/site";
-import { judgeAllocation, observerFee, registrationFee, round1, teamAllocation, teamExample } from "@/content/registration";
+import { contactEmail, links } from "@/content/site";
+import { judgeAllocation, round1, schedule4, teamAllocation, teamExample } from "@/content/registration";
 import { softEmail } from "@/lib/softEmail";
 
 export const metadata = {
-  title: "Register",
-  description:
-    "Registration for India Australs 2027: the dates, the fee, how teams and judges are allocated and who can enter.",
+  title: "Registration",
+  description: "Registration for India Australs 2027: dates, fee, how slots are allocated, eligibility and the affirmative action requirement.",
 };
 
 const sections = [
   { id: "round-1", label: "Round 1" },
-  { id: "allocation", label: "Round 1 allocation" },
-  { id: "fee", label: "Fee" },
-  { id: "who", label: "Who can enter" },
-  { id: "judges", label: "Judges" },
+  { id: "allocation", label: "Round 1 Allocation" },
+  { id: "eligibility", label: "Eligibility" },
+  { id: "affirmative-action", label: "Affirmative Action" },
 ];
 
 function Timeline({ steps }: { steps: typeof round1 }) {
   return (
-    <ol className="mt-7 border-t border-ink/15">
+    <ol className="mt-6 max-w-[820px] border-l-2 border-gold">
       {steps.map((s) => (
-        <li key={s.date + s.title} className="grid gap-x-8 gap-y-1.5 border-b border-ink/15 py-5 text-left sm:grid-cols-[15rem_1fr]">
-          <div>
-            <div className="text-[15px] font-medium text-navy">{s.date}</div>
-            {s.phase && <div className="text-[13.5px] text-ink/70">{s.phase}</div>}
-          </div>
-          <div className="max-w-[68ch]">
-            <h3 className="text-[1.25rem]">{s.title}</h3>
-            {s.text.map((t) => <p key={t} className="mt-2 text-[14.5px] leading-[1.66] text-ink/82">{t}</p>)}
-          </div>
+        <li key={s.date + s.title} className="relative pb-7 pl-6 last:pb-0">
+          <span aria-hidden="true" className="absolute -left-[8px] top-[7px] h-3.5 w-3.5 rounded-full border-2 border-gold bg-navy" />
+          <p className="font-bold text-navy">{s.date}</p>
+          <h3 className="mt-0.5 text-[18px]">{s.title}</h3>
+          {s.text.map((t) => <p key={t} className="mt-1.5 max-w-[66ch] text-[16.5px]">{t}</p>)}
         </li>
       ))}
     </ol>
@@ -38,8 +32,8 @@ function Timeline({ steps }: { steps: typeof round1 }) {
 }
 
 const Steps = ({ items }: { items: string[] }) => (
-  <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-[14.5px] leading-[1.66] marker:text-navy">
-    {items.map((t) => <li key={t} className="pl-1.5 text-left">{t}</li>)}
+  <ol className="list-decimal space-y-2 pl-5 marker:font-bold marker:text-navy">
+    {items.map((t) => <li key={t} className="pl-1">{t}</li>)}
   </ol>
 );
 
@@ -50,73 +44,84 @@ export default function Register() {
       <SubNav items={sections} />
 
       <Band id="round-1">
-        <H2 sub="One representative registers for the whole institution.">Round 1 timeline</H2>
+        <H2 sub="One representative registers for the whole institution.">Round 1</H2>
         <Timeline steps={round1} />
       </Band>
 
       <Band id="allocation" tone="cream">
-        <H2>How Round 1 slots are allocated</H2>
-        <div className="mt-7 grid gap-x-14 gap-y-10 lg:grid-cols-2">
-          <div>
-            <h3 className="text-[1.4rem]">Teams</h3>
+        <H2 sub="Registering early does not improve your chances. Round 1 slots are allocated by a random priority list.">How Round 1 Slots Are Allocated</H2>
+        <div className="mt-6 max-w-[820px] space-y-3">
+          <Fold title="Team Slots">
             <Steps items={teamAllocation} />
-            <div className="mt-5 border-l-2 border-gold pl-4">
-              <div className="text-[14.5px] font-medium">In practice</div>
-              <ul className="mt-2 space-y-2 text-[14.5px] leading-[1.66]">
-                {teamExample.map((t) => <li key={t} className="text-left">{t}</li>)}
-              </ul>
-            </div>
-          </div>
+            <p className="mt-5 font-bold">In practice:</p>
+            <ul className="mt-1.5 list-disc space-y-2 pl-5 marker:text-gold">{teamExample.map((t) => <li key={t} className="pl-1">{t}</li>)}</ul>
+          </Fold>
+          <Fold title="Adjudicator Slots"><Steps items={judgeAllocation} /></Fold>
+        </div>
+      </Band>
+
+      <Band id="eligibility">
+        <H2>Eligibility</H2>
+        <Prose className="mt-4">
+          <p>
+            Every university in the Asia Pacific may register. Teams of three represent their university. You do not need to
+            have debated at Australs before, and there is no qualifying tournament.
+          </p>
+          <p>
+            You may request as many teams as you are able to send. How many you receive depends on tournament capacity and the
+            allocation above.
+          </p>
+          <p>
+            Under the <strong>N−1</strong> rule, an institution must bring one adjudicator fewer than its number of teams (
+            <a href={links.constitution} target="_blank" rel="noopener noreferrer">AIDA Constitution</a>, Article 24).
+          </p>
+          <p>Not sure if your university can enter? Write to <a href={`mailto:${contactEmail}`}>{softEmail(contactEmail)}</a>.</p>
+        </Prose>
+      </Band>
+
+      <Band id="affirmative-action" tone="cream">
+        <H2 sub="Article 23 of the AIDA Constitution applies to every contingent of more than one person.">Affirmative Action Requirement</H2>
+        <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-10">
           <div>
-            <h3 className="text-[1.4rem]">Judges</h3>
-            <Steps items={judgeAllocation} />
+            <p className="font-bold">At least one third, rounded up, of each of these must be non cis-male:</p>
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 marker:text-gold">
+              <li>your whole contingent (debaters and adjudicators)</li>
+              <li>the debaters in your first three teams</li>
+              <li>the debaters across all your teams</li>
+            </ul>
+            <p className="mt-4">
+              Independent adjudicators do not count towards the size of your contingent. If the requirement is not met, all of
+              your teams and adjudicators are ineligible for the finals series, unless AIDA Council decides otherwise.
+            </p>
+          </div>
+          <div className="card self-start overflow-x-auto px-4 py-3">
+            <table className="w-full text-[15.5px] tabular-nums">
+              <caption className="pb-2 text-left font-display text-[16px] font-semibold text-navy">Numbers Required (Schedule 4)</caption>
+              <thead>
+                <tr className="border-b-2 border-gold text-left align-bottom">
+                  {["Teams", "Judges", "Total people", "Non cis-male debaters", "Non cis-male in total"].map((h) => <th key={h} scope="col" className="py-2 pr-1.5 text-[13px] leading-tight">{h}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {schedule4.map((r) => <tr key={r[0]} className="border-b border-navy/15 last:border-0">{r.map((v, i) => <td key={i} className="py-1.5">{v}</td>)}</tr>)}
+              </tbody>
+            </table>
           </div>
         </div>
-      </Band>
-
-      <Band id="fee" tone="navy">
-        <H2>Registration fee</H2>
-        <p className="mt-4 max-w-[68ch] text-[15.5px] leading-[1.72] text-cream/90">
-          The registration fee is <strong>{registrationFee}</strong> and <strong>{observerFee}</strong>.
-        </p>
-      </Band>
-
-      <Band id="who" tone="cream">
-        <H2 sub="Every university in the Asia Pacific may register. Historically that has meant Australia, New Zealand and the rest of Asia.">
-          Eligibility
-        </H2>
-        <div className="mt-7 max-w-[68ch]">
-          <Prose>
-            <p>
-              Teams of three represent their university. You do not need to have debated at Australs
-              before, and there is no qualifying tournament.
+        <div className="mt-6 max-w-[820px]">
+          <Fold title="When Council May Grant an Exemption">
+            <ul className="list-disc space-y-2 pl-5 marker:text-gold">
+              <li>Your debating association is so small that the requirement would be difficult to apply.</li>
+              <li>Your association is relatively new to debating tournaments.</li>
+              <li>Your association had inadequate notice of the requirement. Setting it out on this page during registration counts as notice to every association.</li>
+              <li>Someone in your contingent pulled out just before the tournament because of extreme, unforeseeable or emergency circumstances.</li>
+            </ul>
+            <p className="mt-4">
+              If your association is small or new, tell the AIDA Executive at least 14 days before the tournament that you
+              cannot meet the requirement. Universities that do not admit female or non cis-male students are not bound by it.
             </p>
-            <p>
-              You may request as many teams as you are able to send. How many you receive depends on
-              tournament capacity and the allocation above.
-            </p>
-            <p>
-              Not sure if your university can enter? Write to us at{" "}
-              <a href={`mailto:${contactEmail}`}>{softEmail(contactEmail)}</a>.
-            </p>
-          </Prose>
-        </div>
-      </Band>
-
-      <Band id="judges">
-        <div className="max-w-[68ch]">
-          <H2 sub="Each university brings judges with its teams.">Judges</H2>
-          <Prose className="mt-6">
-            <p>
-              The rule is <strong>N&minus;1</strong>: a university brings one judge for every
-              team after its first. Two teams means one judge, three teams means two.
-            </p>
-            <p>
-              You can also come as an <strong>invited adjudicator</strong>, without a team. Anyone
-              in the world can apply, and applications open soon. The Chief Adjudication Panel picks the
-              invited adjudicators and decides how much of their costs we cover.
-            </p>
-          </Prose>
+          </Fold>
+          <div className="mt-5"><Out href={links.constitution}>Read the Constitution</Out></div>
         </div>
       </Band>
     </>

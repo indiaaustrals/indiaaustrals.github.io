@@ -2,34 +2,37 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Nav from "@/components/Nav";
+import RegisterBar from "@/components/RegisterBar";
 import Footer from "@/components/Footer";
 import Analytics from "@/components/Analytics";
 import { site } from "@/content/site";
 
-// Fonts are kept in src/fonts (latin subset from Google Fonts, see scripts/fetch-fonts.py),
-// so a build never depends on reaching Google.
+// Fonts are kept in src/fonts, the same files as the DCA portal, so a build never depends on Google.
 const display = localFont({
-  src: "../fonts/cormorant-garamond-var.woff2",
-  weight: "500 700",
-  variable: "--font-cormorant",
-  display: "swap",
-  fallback: ["Georgia", "serif"],
-});
-const sans = localFont({
-  src: "../fonts/ibm-plex-sans-var.woff2",
-  weight: "300 600",
-  variable: "--font-plex",
-  display: "swap",
-  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
-});
-const mono = localFont({
   src: [
-    { path: "../fonts/ibm-plex-mono-400.woff2", weight: "400" },
-    { path: "../fonts/ibm-plex-mono-500.woff2", weight: "500" },
+    { path: "../fonts/cinzel-latin-400-normal.woff2", weight: "400" },
+    { path: "../fonts/cinzel-latin-600-normal.woff2", weight: "600" },
+    { path: "../fonts/cinzel-latin-700-normal.woff2", weight: "700" },
   ],
-  variable: "--font-plex-mono",
+  variable: "--font-cinzel",
   display: "swap",
-  fallback: ["ui-monospace", "monospace"],
+  fallback: ["Trajan Pro", "Georgia", "serif"],
+});
+const body = localFont({
+  src: [
+    { path: "../fonts/inria-serif-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/inria-serif-latin-400-italic.woff2", weight: "400", style: "italic" },
+    { path: "../fonts/inria-serif-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-inria",
+  display: "swap",
+  fallback: ["Georgia", "Times New Roman", "serif"],
+});
+const deva = localFont({
+  src: "../fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2",
+  variable: "--font-deva",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -43,14 +46,14 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: site.name,
-    images: [{ url: "/img/photos/iitd-main-building-2.webp", width: 1400, height: 1050, alt: "IIT Delhi, the venue for Australs 2027" }],
+    images: [{ url: "/img/brand/share.jpg", width: 1200, height: 630, alt: "India Australs 2027" }],
   },
   twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en-GB" className={`${display.variable} ${body.variable} ${deva.variable}`}>
       <head>
         <meta name="theme-color" content="#1f3969" />
       </head>
@@ -64,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+        <RegisterBar />
         <Analytics />
       </body>
     </html>

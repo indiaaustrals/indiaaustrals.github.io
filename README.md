@@ -3,10 +3,6 @@
 The website for the Australasian Intervarsity Debating Championship 2027,
 held at IIT Delhi from 27 June to 4 July 2027.
 
-**Where the site stands** is kept as a page on the site itself, at `/progress`.
-That is the place to look for what works, what we are waiting on and who has
-the answer — not this file.
-
 ## Running it
 
 ```
@@ -22,22 +18,14 @@ lists you can change without touching a page:
 
 | File | Holds |
 | --- | --- |
-| `site.ts` | Dates, venue, hotel, the menu, the sign-up form's address |
-| `people.ts` | All 33 people and every credit they hold |
-| `events.ts` | The 22 tournaments those credits point at |
-| `progress.ts` | The build log that fills the `/progress` page |
-| `registration.ts` | The registration dates, allocation rules and round notices |
-| `map.ts` | The 18 countries on the route map |
-| `visa.ts` | The visa checker's countries and the no-visa list |
-| `visa-portal.json` | Who can get an e-Visa or a visa on arrival — copied from the Indian visa portal by `python3 scripts/scrape-visa.py`; don't edit by hand |
-
-`people.ts` and `events.ts` together drive three things: the directory, a page
-per person, and the cross-index at `/record` — add a credit and every one of
-them updates.
-
-Anything the tournament has not decided is written in place with a `<Pending>`,
-which names who owes the answer and links back to the build log. There is no
-separate list of questions, on purpose: people read pages, not FAQs.
+| `site.ts` | Dates, venue, the menu, contact email, outside links and social media |
+| `people.ts` | Everyone on The People, with bios and credits |
+| `events.ts` | The tournaments those credits point at |
+| `registration.ts` | Registration dates, fee, allocation rules and the Schedule 4 table |
+| `circuit.ts` | Results on The Indian Circuit |
+| `media.ts` | Articles in the "In the Media" section, with each outlet's logo |
+| `map.ts` | The 18 countries on the advisor map |
+| `visa.ts`, `visa-portal.json` | The visa checker. Not published for now: the page is in `src/app/_visa`. Rename that folder to `visa` to bring it back |
 
 ## Publishing
 
@@ -177,5 +165,6 @@ pages need, then list it in `supabase/tests/exposure.test.sql`, which fails othe
 
 ## Design
 
-The palette, the leaping tiger and the poster grid come from the tournament's
-own design library. Type is Cormorant Garamond over Spectral.
+Matches the DCA application portal: navy #1F3969, ink, gold and cream, Cinzel for
+headings and Inria Serif for text. The tiger, skyline and map textures are in
+`public/img/brand/`. Photo credits for Delhi are on the Delhi page and must stay there.

@@ -48,14 +48,7 @@ const steps: { h: string; body: React.ReactNode }[] = [
 export default function Visa() {
   return (
     <>
-      <PageHead
-        kicker="Visa"
-        title="Visa Application"
-        facts={[
-          { k: "Apply at", v: "indianvisaonline.gov.in", href: portal },
-          { k: "Invitation letters", v: contactEmail, href: `mailto:${contactEmail}?subject=${encodeURIComponent(letterSubject)}` },
-        ]}
-      />
+      <PageHead title="Visa Application" />
 
       <Band>
         <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">

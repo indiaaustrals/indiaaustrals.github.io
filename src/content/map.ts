@@ -13,7 +13,7 @@ export const DELHI = { name: "New Delhi", lat: 28.61, lon: 77.21 };
 
 export const places: Place[] = [
   { name: "India", lat: 22.0, lon: 79.0, region: "South Asia", dx: -12, dy: 20, flip: true },
-  { name: "Sri Lanka", lat: 7.87, lon: 80.77, region: "South Asia", dx: 11, dy: 6 },
+  { name: "Sri Lanka", lat: 7.87, lon: 80.77, region: "South Asia", dx: -11, dy: 6, flip: true },
   { name: "Bangladesh", lat: 23.68, lon: 90.36, region: "South Asia", dx: 11, dy: 7 },
   { name: "Nepal", lat: 28.39, lon: 84.12, region: "South Asia", dx: 11, dy: -5 },
   { name: "Philippines", lat: 12.88, lon: 121.77, region: "South East Asia", dx: 11, dy: 2 },

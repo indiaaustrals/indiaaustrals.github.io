@@ -1,5 +1,5 @@
 // Runs after "next build". Gives every page a content security policy: only this
-// site's own scripts run, and pages can only talk to this site and the database.
+// site's own scripts run, and pages can only talk to this site, the visitor counter and the database.
 // If hostile text ever got into a page, it could neither run nor send data away.
 import { createHash } from "node:crypto";
 import { globSync, readFileSync, writeFileSync } from "node:fs";
@@ -17,9 +17,8 @@ for (const page of pages) {
     "default-src 'none'",
     `script-src 'self' ${[...hashes].join(" ")}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data:",
+    "img-src 'self' data: https://mahor.goatcounter.com",
     "font-src 'self'",
-    // goatcounter.com is where src/components/Analytics.tsx sends visitor counts.
     `connect-src 'self' https://mahor.goatcounter.com ${database}`.trim(),
     "base-uri 'none'",
     "form-action 'self'",

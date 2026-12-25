@@ -2,18 +2,14 @@ import Link from "next/link";
 import { PageHead, Band } from "@/components/Shell";
 import { nav } from "@/content/site";
 
-export const metadata = { title: "Page not found" };
+export const metadata = { title: "Page Not Found" };
 
 const all = [{ href: "/", label: "Home" }, ...nav];
 
 export default function NotFound() {
   return (
     <>
-      <PageHead
-        kicker="Not found"
-        title="Nothing at this address"
-        lede="This page has moved or never existed. Try one of these instead."
-      />
+      <PageHead title="Page Not Found" lede="This page has moved or never existed. Try one of these instead." />
       <Band>
         <ul className="grid gap-x-10 border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-3">
           {all.map((n) => (

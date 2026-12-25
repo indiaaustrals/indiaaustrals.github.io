@@ -6,7 +6,7 @@ export const metadata = { title: "Tournament admin", robots: { index: false } };
 export default function Page() {
   return (
     <>
-      <PageHead kicker="Admin" title="Tournament admin" />
+      <PageHead title="Tournament Admin" />
       <Admin />
     </>
   );

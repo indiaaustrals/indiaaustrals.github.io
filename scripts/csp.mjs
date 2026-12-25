@@ -19,7 +19,8 @@ for (const page of pages) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self'",
-    `connect-src 'self' ${database}`.trim(),
+    // goatcounter.com is where src/components/Analytics.tsx sends visitor counts.
+    `connect-src 'self' https://mahor.goatcounter.com ${database}`.trim(),
     "base-uri 'none'",
     "form-action 'self'",
   ].join("; ");

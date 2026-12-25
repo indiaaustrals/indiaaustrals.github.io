@@ -41,14 +41,6 @@ export default function Tournament() {
                 Every team debates eight preliminary rounds. The best teams go on to the knockout rounds, which lead to the
                 Grand Final.
               </p>
-              <p>
-                Australs is governed by the Australasian Intervarsity Debating Association (AIDA).
-                You can read the{" "}
-                <a href="https://docs.google.com/document/d/10iUDk9MlmZr7GrZjU7bqsHeB2FUF3JiN8cTeuEvQFDU/preview" target="_blank" rel="noopener noreferrer">
-                  <strong>AIDA Constitution</strong>
-                </a>{" "}
-                here.
-              </p>
             </Prose>
           </div>
           <img src={asset("/img/photos/debsoc-1.webp")} alt="Members of the IIT Delhi Debating Society on stage" className="aspect-[16/10] w-full rounded-[10px] object-cover" />

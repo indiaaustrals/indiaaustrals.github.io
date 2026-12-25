@@ -75,6 +75,11 @@ export default function Register() {
             Under the <strong>N−1</strong> rule, an institution must bring one adjudicator fewer than its number of teams (
             <a href={links.constitution} target="_blank" rel="noopener noreferrer">AIDA Constitution</a>, Article 24).
           </p>
+          <p>
+            You can also come as an <strong>invited adjudicator</strong>, without a team. Anyone in the world can apply, and
+            applications open soon. The Chief Adjudication Panel picks the invited adjudicators and decides how much of their
+            costs we cover.
+          </p>
           <p>Not sure if your university can enter? Write to <a href={`mailto:${contactEmail}`}>{softEmail(contactEmail)}</a>.</p>
         </Prose>
       </Band>

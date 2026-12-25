@@ -25,7 +25,7 @@ lists you can change without touching a page:
 | `circuit.ts` | Results on The Indian Circuit |
 | `media.ts` | Articles in the "In the Media" section, with each outlet's logo |
 | `map.ts` | The 18 countries on the advisor map |
-| `visa.ts`, `visa-portal.json` | The visa checker. Not published for now: the page is in `src/app/_visa`. Rename that folder to `visa` to bring it back |
+| `visa.ts`, `visa-portal.json` | The visa checker on `/visa` |
 
 ## Publishing
 

@@ -1,5 +1,6 @@
 import { PageHead, Band, SubNav, H2, Prose, Fold } from "@/components/Shell";
 import Carousel from "@/components/Carousel";
+import Link from "next/link";
 import { asset } from "@/lib/asset";
 
 export const metadata = {
@@ -122,7 +123,9 @@ export default function Delhi() {
                 Fly into <strong>Indira Gandhi International Airport (DEL)</strong>. Most international flights use Terminal 3.
               </p>
               <p>The Organising Committee will arrange airport pick-up and drop-off.</p>
+              <p>Most visitors need a visa for India. Our visa page shows which one, and how to ask us for an invitation letter.</p>
             </Prose>
+            <Link href="/visa" className="btn btn-gold mt-5">Visa Guide</Link>
           </div>
           <div id="around">
             <H2>Getting Around</H2>

@@ -8,7 +8,7 @@ export const metadata = { title: "Contact Us" };
 const mail = (subject: string) => `mailto:${contactEmail}?subject=${encodeURIComponent(`India Australs 2027: ${subject}`)}`;
 
 const cards = [
-  { h: "Organising Committee", p: "For questions about registration, travel or anything else about the championship.", cta: "Email the Organising Committee", subject: "General enquiry" },
+  { h: "Organising Committee", p: "For questions about registration, visas, travel or anything else about the championship.", cta: "Email the Organising Committee", subject: "General enquiry" },
   { h: "Chief Adjudicators", p: "For questions about adjudication.", cta: "Email the Chief Adjudicators", subject: "For the Chief Adjudication Panel" },
   { h: "Sponsors and Institutions", p: "For brands, universities and organisations looking to support India Australs 2027.", cta: "Email Us About Partnering", subject: "Partnerships" },
 ];

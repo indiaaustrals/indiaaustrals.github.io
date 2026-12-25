@@ -64,7 +64,7 @@ export default function Nav() {
 
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="absolute inset-x-0 top-full h-[calc(100dvh-56px)] overflow-y-auto bg-navy px-6 pb-10 pt-4 lg:hidden">
-          {[{ href: "/", label: "Home" }, ...pages].map((n) => (
+          {[{ href: "/", label: "Home" }, ...pages, { href: "/visa", label: "Visa Guide" }, { href: "/contact", label: "Contact Us" }, { href: "/portal", label: "Your Registration" }].map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block border-b border-cream/20 py-4 font-display text-[21px] font-semibold">
               {n.label}
             </Link>

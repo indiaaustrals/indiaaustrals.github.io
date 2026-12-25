@@ -23,7 +23,11 @@ export default function Footer() {
         </div>
         <div>
           <h2 className="text-[16px] text-gold">Pages</h2>
-          <ul className="mt-2">{nav.map((n) => <li key={n.href}><Link href={n.href} className={item}>{n.label}</Link></li>)}<li><Link href="/tournament/#media" className={item}>In the Media</Link></li></ul>
+          <ul className="mt-2">{nav.map((n) => <li key={n.href}><Link href={n.href} className={item}>{n.label}</Link></li>)}<li><Link href="/tournament/#media" className={item}>In the Media</Link></li>
+            <li><Link href="/visa" className={item}>Visa Guide</Link></li>
+            <li><Link href="/contact" className={item}>Contact Us</Link></li>
+            <li><Link href="/portal" className={item}>Your Registration</Link></li>
+          </ul>
         </div>
         <div>
           <h2 className="text-[16px] text-gold">Useful Links</h2>

@@ -1,7 +1,7 @@
 import { Band, SubNav, H2, Prose } from "@/components/Shell";
 import RegisterHead from "@/components/RegisterHead";
 import { contactEmail } from "@/content/site";
-import { judgeAllocation, registrationFee, round1, teamAllocation, teamExample } from "@/content/registration";
+import { judgeAllocation, observerFee, registrationFee, round1, teamAllocation, teamExample } from "@/content/registration";
 import { softEmail } from "@/lib/softEmail";
 
 export const metadata = {
@@ -77,7 +77,7 @@ export default function Register() {
       <Band id="fee" tone="navy">
         <H2>Registration fee</H2>
         <p className="mt-4 max-w-[68ch] text-[15.5px] leading-[1.72] text-cream/90">
-          The registration fee is <strong>{registrationFee}</strong>.
+          The registration fee is <strong>{registrationFee}</strong> and <strong>{observerFee}</strong>.
         </p>
       </Band>
 

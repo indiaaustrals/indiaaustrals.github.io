@@ -14,6 +14,7 @@ export const rounds = [
 ];
 
 export const registrationFee = "INR 54,000 per participant";
+export const observerFee = "INR 60,000 per observer";
 
 /** What to tell people now, given whether the form is really open. */
 export function registrationNotice(open: boolean, now: number): { title: string; note: string } {

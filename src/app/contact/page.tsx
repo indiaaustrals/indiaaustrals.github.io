@@ -17,7 +17,7 @@ const cards = [
     h: "Organising committee",
     p: "For questions about registration, visas, travel, the hotel or anything else about the championship.",
     line: contactEmail,
-    cta: "Email the organising committee",
+    cta: "Email the Organising Committee",
     subject: "General enquiry",
   },
   {
@@ -78,7 +78,7 @@ export default function Contact() {
       <Band tone="navy">
         <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-[46ch] text-[1.15rem] leading-[1.6] text-cream/90">
-            One address reaches the whole team. We reply to every email.
+            Write to us here:
           </p>
           <a
             href={`mailto:${contactEmail}`}

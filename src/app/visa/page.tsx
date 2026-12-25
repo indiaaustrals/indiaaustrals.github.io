@@ -1,4 +1,4 @@
-import { PageHead, Band, H2, Prose, Pending } from "@/components/Shell";
+import { PageHead, Band, H2, Prose } from "@/components/Shell";
 import VisaChecker from "@/components/VisaChecker";
 import { contactEmail } from "@/content/site";
 import { softEmail } from "@/lib/softEmail";
@@ -11,7 +11,7 @@ export const metadata = {
 const portal = "https://indianvisaonline.gov.in/evisa/";
 const letterSubject = "Visa invitation letter request";
 
-const steps: { h: string; body: React.ReactNode; pending?: string }[] = [
+const steps: { h: string; body: React.ReactNode }[] = [
   {
     h: "Check which visa you need",
     body: "Use the checker above. Which visa you need depends on the country on your passport.",
@@ -20,13 +20,12 @@ const steps: { h: string; body: React.ReactNode; pending?: string }[] = [
     h: "Ask us for an invitation letter",
     body: (
       <>
-        Write to{" "}
+        If you require an invitation letter, write to{" "}
         <a href={`mailto:${contactEmail}?subject=${encodeURIComponent(letterSubject)}`}>{softEmail(contactEmail)}</a>{" "}
         with the subject line &ldquo;{letterSubject}&rdquo;, your full name as on your passport, your
         passport number, your nationality and your university.
       </>
     ),
-    pending: "How long an invitation letter takes to arrive.",
   },
   {
     h: "Apply online",
@@ -51,8 +50,7 @@ export default function Visa() {
     <>
       <PageHead
         kicker="Visa"
-        title="Getting your visa"
-        lede="Start early. Visa rules differ by country, and some take weeks. If you get stuck at any step, write to us."
+        title="Visa Application"
         facts={[
           { k: "Apply at", v: "indianvisaonline.gov.in", href: portal },
           { k: "Invitation letters", v: contactEmail, href: `mailto:${contactEmail}?subject=${encodeURIComponent(letterSubject)}` },
@@ -62,14 +60,12 @@ export default function Visa() {
       <Band>
         <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <p className="rail text-navy">Visa support</p>
-            <H2>We help you through it</H2>
+            <H2>Visa Support</H2>
             <Prose className="mt-6">
               <p>
-                Visas are one of the biggest barriers to taking part in an international
-                championship. The organising committee is working ahead of time on the process for
-                each country our participants come from, and will issue an invitation letter to
-                every registered participant who needs one.
+                The OC is happy to assist all participants and institutions who require guidance or
+                support with their visa applications, and will provide an invitation letter to all
+                participants who require one.
               </p>
               <p>
                 Stuck at any step? Write to{" "}
@@ -99,11 +95,6 @@ export default function Visa() {
                   <Prose className="mt-1.5 text-[14.5px]">
                     <p>{s.body}</p>
                   </Prose>
-                  {s.pending && (
-                    <div className="mt-3">
-                      <Pending who="the Organising committee">{s.pending}</Pending>
-                    </div>
-                  )}
                 </div>
               </li>
             ))}
@@ -118,7 +109,6 @@ export default function Visa() {
             <ul className="list-disc space-y-1.5 pl-5">
               <li>Your passport should be valid for at least six months from the day you arrive, with two blank pages.</li>
               <li>Keep a recent passport-size photo with a white background, and a scan of your passport&apos;s photo page, ready to upload.</li>
-              <li>Book your flights only once your visa is approved, or buy a ticket you can change.</li>
             </ul>
           </Prose>
         </div>

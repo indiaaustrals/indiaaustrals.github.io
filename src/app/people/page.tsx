@@ -2,7 +2,7 @@ import { PageHead, Band, H2 } from "@/components/Shell";
 import PersonCard from "@/components/PersonCard";
 import { people, regions, groupLabel } from "@/content/people";
 
-export const metadata = { title: "The people" };
+export const metadata = { title: "The People" };
 
 const by = (g: string) => people.filter((p) => p.group === g);
 
@@ -11,7 +11,7 @@ export default function People() {
     <>
       <PageHead
         kicker="People"
-        title="The people"
+        title="The People"
         lede="India Australs 2027 is led by some of the world's most experienced debaters and adjudicators. They've had experience organizing large-scale tournaments across the nation and have broken records at major tournaments across continents."
       />
 

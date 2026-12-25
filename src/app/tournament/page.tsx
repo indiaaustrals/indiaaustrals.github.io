@@ -6,7 +6,7 @@ import { asset } from "@/lib/asset";
 import { site } from "@/content/site";
 import { people } from "@/content/people";
 
-export const metadata = { title: "The tournament" };
+export const metadata = { title: "The Tournament" };
 
 const sections = [
   { id: "what", label: "Australs" },
@@ -20,7 +20,7 @@ export default function Tournament() {
     <>
       <PageHead
         kicker="The tournament"
-        title="The tournament"
+        title="The Tournament"
         lede="Since 1975, Australs or the Australasian Intervarsity Debating Championship, has been held every year at universities across Australasia and Asia. In 2027, it comes to India for the first time, hosted at IIT Delhi."
         facts={[
           { k: "Dates", v: site.datesLabel },
@@ -64,7 +64,7 @@ export default function Tournament() {
       </Band>
 
       <Band id="reach" tone="navy">
-        <H2 sub="Nineteen advisors in eighteen countries, across five regions. You can register from anywhere in the Asia Pacific, with or without an advisor in your country.">
+        <H2 sub="Our network spans 18 countries and five regions, with 19 advisors on board. You can register regardless of whether we have an advisor in your country.">
           The network
         </H2>
         <div className="mt-8 min-w-0">

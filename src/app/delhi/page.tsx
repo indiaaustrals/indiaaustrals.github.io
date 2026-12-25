@@ -12,7 +12,7 @@ export const metadata = {
 const sections = [
   { id: "venue", label: "The venue" },
   { id: "stay", label: "Accommodation" },
-  { id: "city", label: "The city" },
+  { id: "city", label: "The City" },
   { id: "getting-here", label: "Getting here" },
 ];
 
@@ -108,9 +108,7 @@ export default function Delhi() {
       </Band>
 
       <Band id="city">
-        <H2 sub="Where to go if you have a free morning or evening.">
-          The city
-        </H2>
+        <H2>The City</H2>
         <div className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
           {[
             {
@@ -174,7 +172,7 @@ export default function Delhi() {
             </Prose>
           </div>
           <div id="visas" className="self-center">
-            <H2 sub="Everything you need to get your Indian visa in time.">Visas</H2>
+            <H2 sub="A quick guide to navigating the Indian visa application process.">Visas</H2>
             <Link href="/visa/" className="mt-6 inline-block border border-gold/60 bg-gold/15 px-5 py-2.5 text-[14.5px] text-gold transition-colors duration-150 hover:bg-gold hover:text-ink">
               Read the visa guide
             </Link>

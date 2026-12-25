@@ -35,13 +35,13 @@ export const footerNav = [
     links: [
       { href: "/delhi#venue", label: "IIT Delhi" },
       { href: "/delhi#stay", label: "Accommodation" },
-      { href: "/delhi#city", label: "The city" },
+      { href: "/delhi#city", label: "The City" },
       { href: "/delhi#getting-here", label: "Getting here" },
       { href: "/visa", label: "Visa" },
     ],
   },
   {
-    head: "Taking part",
+    head: "Registrations & Participation",
     links: [
       { href: "/register", label: "Register" },
       { href: "/register#judges", label: "Judges" },

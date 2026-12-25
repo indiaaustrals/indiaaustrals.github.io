@@ -211,7 +211,7 @@ export const people: Person[] = [
     role: "Organising Committee",
     country: "India",
     region: "South Asia",
-    photo: "shivangi-sharma",
+    photo: "shivangi-sharma-2",
     bio: "Shivangi is a corporate lawyer based in New Delhi, working in Banking, Finance and M&A. She has served as a Deputy Core Adjudicator at the NALSAR Debate Championship 2026, one of India's largest debating tournaments, and currently serves as the Chairperson of the Indian Women & Gender Minorities Council. She has a range of credentials as a speaker and judge at national and international tournaments, including being an ESL Finalist at the IIT Bombay Debate 2024. She has also organised five tournaments, online and offline, hosting people across India and Asia.",
     credits: [],
   },

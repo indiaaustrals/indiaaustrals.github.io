@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { observerFee, registrationFee } from "@/content/registration";
+import { feesInRupees } from "@/content/registration";
 import { countries } from "@/content/visa";
 import { H2 } from "@/components/Shell";
 import { messageOf } from "@/lib/portal";
@@ -103,11 +103,18 @@ export default function RegistrationForm({
         </section>
 
         <div className="border-t border-ink/15 pt-6">
-          <div className="max-w-[60ch] text-[14.5px] leading-[1.62]">
-            This is a request. What you receive depends on tournament capacity. The registration
-            fee is {registrationFee} and {observerFee}. <Link href="/register/#allocation" className="border-b border-navy/40 hover:border-navy">How slots are allocated</Link>.
-            Once you submit, the form locks; we can reopen it if something needs to change.
-          </div>
+          <h3 className="text-[1.3rem] text-navy">Before you submit</h3>
+          <ul className="mt-3 max-w-[60ch] list-disc space-y-2 pl-5 marker:text-gold">
+            <li>
+              This is a request, not a confirmed registration. The number of slots you receive depends on tournament
+              capacity. <Link href="/register/#allocation" className="border-b border-navy/40 hover:border-navy">How slots are allocated</Link>.
+            </li>
+            <li>Registration fees: {feesInRupees}.</li>
+            <li>
+              Check your details carefully. The form locks once you submit. If something needs to change, contact us and we
+              can reopen it.
+            </li>
+          </ul>
           <Say error={error} />
           <div className="mt-4 flex flex-wrap gap-3">
             <Button type="submit">{busy ? "Saving…" : "Submit registration"}</Button>

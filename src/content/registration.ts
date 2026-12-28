@@ -13,8 +13,11 @@ export const rounds = [
   },
 ];
 
-export const registrationFee = "54,000 INR per participant";
-export const observerFee = "60,000 INR per observer";
+const participant = "54,000";
+const observer = "60,000";
+export const registrationFee = `${participant} INR per participant`;
+export const observerFee = `${observer} INR per observer`;
+export const feesInRupees = `₹${participant} per participant and ₹${observer} per observer`;
 
 /** What to tell people now, given whether the form is really open. */
 export function registrationNotice(open: boolean, now: number): { title: string; note: string } {

@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(54);
+select plan(56);
 
 -- ── People ──
 -- Signs someone up the way Supabase Auth does: an account, then a proven address.
@@ -86,6 +86,8 @@ select lives_ok($$ select save_registration(pg_temp.form('ana', 3, 1), false) $$
 select throws_ok($$ select save_registration(pg_temp.form('ana', 3, 1), true) $$, '22023', 'You need one adjudicator for every team after your first.', 'N-1 adjudicators');
 select throws_ok($$ select save_registration(pg_temp.form('ana', 0, 1), true) $$, '22023', 'Request at least one team.', 'at least one team');
 select throws_ok($$ select save_registration(pg_temp.form('ana', -1, 0), false) $$, '22023', null, 'no negative numbers');
+select lives_ok($$ select save_registration(pg_temp.form('ana', 3, 1) || jsonb_build_object('contact_phone', 'LinkedIn: ' || repeat('x', 190)), false) $$, 'the other contact can be a long link');
+select throws_ok($$ select save_registration(pg_temp.form('ana', 3, 1) || jsonb_build_object('contact_phone', repeat('x', 201)), false) $$, '23514', null, 'but not endless');
 select pg_temp.act(:comm);
 select is_empty($$ select 1 from registrations $$, 'drafts are hidden from organisers');
 select is_empty($$ select 1 from payments $$, 'and payments');

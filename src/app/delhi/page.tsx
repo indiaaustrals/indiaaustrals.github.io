@@ -5,13 +5,12 @@ import { asset } from "@/lib/asset";
 
 export const metadata = {
   title: "Delhi",
-  description: "The venue, the hotel, the city, getting around and getting to New Delhi for India Australs 2027.",
+  description: "The venue, the city, getting around and getting to New Delhi for India Australs 2027.",
 };
 
 const sections = [
   { id: "about", label: "About Delhi" },
   { id: "venue", label: "The Venue" },
-  { id: "stay", label: "Accommodation" },
   { id: "getting-here", label: "Getting Here" },
   { id: "around", label: "Getting Around" },
   { id: "city", label: "The City" },
@@ -26,7 +25,7 @@ const places = [
   ["Humayun's Tomb", "The Mughal garden tomb that inspired the Taj Mahal.", "humayun", "Humayun's Tomb"],
   ["Old Delhi", "Chandni Chowk, the Jama Masjid and the lanes around them. Loud and crowded, with the best street food in the city.", "jama-masjid", "The courtyard and gate of the Jama Masjid"],
   ["Dilli Haat", "An open-air market in INA with crafts and food stalls from across the country.", "dilli-haat", "Lamps and carved screens at a Dilli Haat stall"],
-  ["Where to Eat", "Punjabi, Mughlai and South Indian food everywhere, Tibetan in Majnu ka Tilla, Bengali in CR Park. Vegetarian food is easy to find.", "chaat", "A plate of aloo tikki chaat"],
+  ["Where to Eat", "Punjabi, Mughlai and South Indian food everywhere, Tibetan in Majnu ka Tilla, Bengali in CR Park. Vegetarian food is easy to find.", "thali", "Thalis with naan, rice, curries and samosas on a restaurant table"],
 ];
 
 const trips = [
@@ -45,7 +44,6 @@ const credits = [
   ["Humayun's Tomb", "VijayRajawat00", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Tomb_Humayun.jpg"],
   ["Jama Masjid", "Jakub Hałun", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20191203_Jama_Masjid,_Delhi_0707_6468_DxO.jpg"],
   ["Dilli Haat", "Pallav.journo", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Dilli_Haat_Handicrafts_Shop.jpg"],
-  ["Chaat", "Ivyselene", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Delhi_Classic_-_Aloo_Tikki_Chaat_with_Papdi.jpg"],
   ["Taj Mahal", "Jakub Hałun", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20191204_Taj_Mahal_Agra_0647_6556.jpg"],
   ["Hawa Mahal, Jaipur", "Chainwit.", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg"],
   ["Sukhna Lake, Chandigarh", "Navneet Sharma", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sukhna_Lake_Chandigarh_Evening.jpg"],
@@ -99,7 +97,7 @@ const Cards = ({ items }: { items: string[][] }) => (
 export default function Delhi() {
   return (
     <>
-      <PageHead title="Delhi" lede="All debates are at IIT Delhi in Hauz Khas, in the south of the city. Participants stay at The Grand New Delhi, in Vasant Kunj." image="/img/photos/red-fort.webp" imageAlt="The Red Fort in Delhi under a sunset sky" />
+      <PageHead title="Delhi" lede="All debates are at IIT Delhi in Hauz Khas, in the south of the city." image="/img/photos/red-fort.webp" imageAlt="The Red Fort in Delhi under a sunset sky" />
       <SubNav items={sections} />
 
       <Band id="about" tone="cream">
@@ -145,37 +143,6 @@ export default function Delhi() {
         </div>
       </Band>
 
-      <Band id="stay" tone="cream">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-          <Carousel
-            label="Photos of The Grand New Delhi"
-            slides={[
-              { src: "/img/photos/grand-exterior-pool.webp", alt: "The Grand New Delhi seen across the pool and gardens", credit: "The Grand New Delhi", creditUrl: "https://www.thegrandnewdelhi.com/" },
-              { src: "/img/photos/grand-lobby.webp", alt: "The lobby at The Grand New Delhi", credit: "The Grand New Delhi", creditUrl: "https://www.thegrandnewdelhi.com/" },
-              { src: "/img/photos/grand-atrium-2.webp", alt: "The atrium restaurant at The Grand New Delhi, looking out to the garden", credit: "The Grand New Delhi", creditUrl: "https://www.thegrandnewdelhi.com/" },
-              { src: "/img/photos/grand-twin-room.webp", alt: "A twin room at The Grand New Delhi", credit: "The Grand New Delhi", creditUrl: "https://www.thegrandnewdelhi.com/" },
-              { src: "/img/photos/grand-pool-2.webp", alt: "The pool at The Grand New Delhi from above", credit: "The Grand New Delhi", creditUrl: "https://www.thegrandnewdelhi.com/" },
-              { src: "/img/photos/grand-aerial.webp", alt: "The Grand New Delhi and the green around it in Vasant Kunj, from the air", credit: "The Grand New Delhi", creditUrl: "https://www.thegrandnewdelhi.com/" },
-            ]}
-          />
-          <div className="order-first lg:order-none">
-            <H2>Accommodation</H2>
-            <Prose className="mt-4">
-              <p>
-                Participants will stay at{" "}
-                <a href="https://www.thegrandnewdelhi.com/" target="_blank" rel="noopener noreferrer"><strong>The Grand New Delhi</strong></a>{" "}
-                in Vasant Kunj, 20 minutes from both the airport and the debate venue, in twin-sharing rooms.
-              </p>
-              <p>
-                The hotel has a 24/7 cafe, a bar, a 25-metre outdoor pool, a 24/7 fitness centre, a luxury spa and room service.
-                It is close to the metro, and ride-hailing cabs arrive within minutes.
-              </p>
-              <p>The hotel also has an on-call medical officer and can cater to dietary restrictions.</p>
-            </Prose>
-          </div>
-        </div>
-      </Band>
-
       <Band tone="navy">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           <div id="getting-here">
@@ -213,7 +180,7 @@ export default function Delhi() {
         <Cards items={trips} />
         <div className="mt-6 max-w-[820px]">
           <Fold title="Photo Credits">
-            <p>All from Wikimedia Commons, cropped to fit.</p>
+            <p>These are from Wikimedia Commons, cropped to fit.</p>
             <ul className="mt-2 space-y-1.5 text-[16px]">
               {credits.map(([what, who, licence, url]) => (
                 <li key={url}>

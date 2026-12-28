@@ -6,10 +6,10 @@
 export const rounds = [
   {
     name: "Round 1",
-    opens: "2026-12-25T12:00:00+05:30",
-    closes: "2026-12-31T23:59:59+05:30",
-    opensLabel: "December 25, 2026, 12:00 PM IST",
-    closesLabel: "December 31, 2026, 11:59 PM IST",
+    opens: "2026-12-28T14:00:00+05:30",
+    closes: "2027-01-31T23:59:59+05:30",
+    opensLabel: "December 28, 2026, 2:00 PM IST",
+    closesLabel: "January 31, 2027, 11:59 PM IST",
   },
 ];
 

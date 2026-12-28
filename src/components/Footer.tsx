@@ -24,7 +24,6 @@ export default function Footer() {
         <div>
           <h2 className="text-[16px] text-gold">Pages</h2>
           <ul className="mt-2">{nav.map((n) => <li key={n.href}><Link href={n.href} prefetch={n.href === "/visa" ? false : undefined} className={item}>{n.label}</Link></li>)}<li><Link href="/tournament/#media" className={item}>In the Media</Link></li>
-            <li><Link href="/delhi/#stay" className={item}>Accommodation</Link></li>
             <li><Link href="/contact" className={item}>Contact Us</Link></li>
             <li><Link href="/portal" prefetch={false} className={item}>Your Registration</Link></li>
           </ul>
@@ -38,9 +37,6 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <p className="border-t border-cream/15 px-5 py-5 text-center text-[14.5px] text-cream/75">
-        Website created by <span className="text-gold">Mahor Nagda</span>
-      </p>
     </footer>
   );
 }

@@ -75,7 +75,7 @@ export default function AdminRegistrations({ access }: { access: Access }) {
   const total = (k: "teams_requested" | "adjudicators_requested" | "observers_requested") => shown.reduce((n, r) => n + r.reg[k], 0);
   const exportRegistrations = () => downloadCsv("registrations", shown.map((r) => ({
     Reference: refOf(r.reg), Status: statusLabel[r.reg.status], University: r.reg.institution, Country: r.reg.country,
-    Contact: r.reg.contact_name, Email: r.reg.contact_email, Phone: r.reg.contact_phone, Submitted: r.reg.submitted_at,
+    Contact: r.reg.contact_name, Email: r.reg.contact_email, "Other contact": r.reg.contact_phone, Submitted: r.reg.submitted_at,
     Teams: r.reg.teams_requested, Adjudicators: r.reg.adjudicators_requested, Observers: r.reg.observers_requested,
     ...(seesPayments && {
       Payment: r.payment && paymentLabel[r.payment.status], Amount: r.payment?.amount,

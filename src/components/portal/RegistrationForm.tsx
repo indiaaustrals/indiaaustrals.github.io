@@ -88,7 +88,8 @@ export default function RegistrationForm({
             <Field label="Country" required list="places" maxLength={100} {...bind("country")} />
             <datalist id="places">{places.map((c) => <option key={c} value={c} />)}</datalist>
             <Field label="Your name" required maxLength={200} autoComplete="name" hint={`We write to you at ${contactEmail}`} {...bind("contact_name")} />
-            <Field label="Phone, with country code (optional)" type="tel" maxLength={40} autoComplete="tel" {...bind("contact_phone")} />
+            <Field label="Another way to reach you (optional)" maxLength={200} placeholder="WhatsApp: +91 98765 43210"
+              hint="WhatsApp, another email, Facebook, Instagram, LinkedIn or similar. Say which one it is." {...bind("contact_phone")} />
           </div>
         </section>
 

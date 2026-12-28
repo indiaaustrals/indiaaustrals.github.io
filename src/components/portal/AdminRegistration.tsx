@@ -90,7 +90,7 @@ export default function AdminRegistration({
           ["Submitted", when(reg.submitted_at)],
           ["Contact", reg.contact_name],
           ["Email", reg.contact_email],
-          ["Phone", reg.contact_phone || "Not given"],
+          ["Other contact", reg.contact_phone || "Not given"],
         ].map(([k, v]) => (
           <div key={k}><dt className="text-ink/70">{k}</dt><dd className="text-left [overflow-wrap:anywhere]">{v}</dd></div>
         ))}

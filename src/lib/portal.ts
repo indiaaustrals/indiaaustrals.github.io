@@ -19,6 +19,7 @@ export type Registration = {
   country: string;
   contact_name: string;
   contact_email: string;
+  /** Any other way to reach them: WhatsApp, Instagram, a link. It began as a phone number. */
   contact_phone: string;
   teams_requested: number;
   adjudicators_requested: number;

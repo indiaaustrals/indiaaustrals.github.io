@@ -8,7 +8,7 @@ import { asset } from "@/lib/asset";
 import Social from "./Social";
 
 /** Registration is the gold button, so it is left out of the plain links. */
-const pages = nav.filter((n) => n.href !== "/register");
+const pages = [...nav.filter((n) => n.href !== "/register"), { href: "/queries", label: "Queries" }];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -34,14 +34,14 @@ export default function Nav() {
           </span>
         </Link>
 
-        <nav className="ml-auto hidden items-center gap-7 lg:flex" aria-label="Main">
+        <nav className="ml-auto hidden items-center gap-4 lg:flex xl:gap-7" aria-label="Main">
           {pages.map((n) => (
             <Link
               key={n.href}
               href={n.href}
-              prefetch={n.href === "/visa" ? false : undefined}
+              prefetch={n.href === "/visa" || n.href === "/queries" ? false : undefined}
               aria-current={on(n.href) ? "page" : undefined}
-              className={`border-b-2 py-1.5 font-display text-[14.5px] font-semibold tracking-[0.03em] transition-colors duration-150 ${on(n.href) ? "border-gold text-gold" : "border-transparent hover:text-gold"}`}
+              className={`whitespace-nowrap border-b-2 py-1.5 font-display text-[13.5px] font-semibold tracking-[0.02em] xl:text-[14.5px] xl:tracking-[0.03em] transition-colors duration-150 ${on(n.href) ? "border-gold text-gold" : "border-transparent hover:text-gold"}`}
             >
               {n.label}
             </Link>

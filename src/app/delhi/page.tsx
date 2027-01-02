@@ -11,6 +11,7 @@ export const metadata = {
 const sections = [
   { id: "about", label: "About Delhi" },
   { id: "venue", label: "The Venue" },
+  { id: "stay", label: "Accommodation" },
   { id: "getting-here", label: "Getting Here" },
   { id: "around", label: "Getting Around" },
   { id: "city", label: "The City" },
@@ -141,6 +142,17 @@ export default function Delhi() {
             ]}
           />
         </div>
+      </Band>
+
+      <Band id="stay" tone="cream">
+        <H2>Accommodation</H2>
+        <Prose className="mt-4">
+          <p>Hotel check-ins will begin on the <strong>afternoon of June 27</strong>, and check-out is by <strong>noon on July 4</strong>.</p>
+          <p>
+            The hotel has a buffet breakfast available for all participants of India Australs for all tournament days, while
+            lunch and dinner will be provided at the tournament venue (IIT Delhi) by the Organising Committee.
+          </p>
+        </Prose>
       </Band>
 
       <Band tone="navy">

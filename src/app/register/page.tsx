@@ -1,4 +1,5 @@
 import { Band, SubNav, H2, Prose, Fold, Out } from "@/components/Shell";
+import Questions from "@/components/Questions";
 import RegisterHead from "@/components/RegisterHead";
 import { contactEmail, links } from "@/content/site";
 import { judgeAllocation, round1, schedule4, teamAllocation, teamExample } from "@/content/registration";
@@ -14,6 +15,7 @@ const sections = [
   { id: "allocation", label: "Round 1 Allocation" },
   { id: "eligibility", label: "Eligibility" },
   { id: "affirmative-action", label: "Affirmative Action" },
+  { id: "questions", label: "Questions" },
 ];
 
 function Timeline({ steps }: { steps: typeof round1 }) {
@@ -128,6 +130,11 @@ export default function Register() {
           </Fold>
           <div className="mt-5"><Out href={links.constitution}>Read the Constitution</Out></div>
         </div>
+      </Band>
+
+      <Band id="questions">
+        <H2>Raising Queries</H2>
+        <Questions />
       </Band>
     </>
   );

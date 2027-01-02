@@ -35,3 +35,10 @@ export const social = [
 export const dcaCloses = "2027-01-10T23:59:59+05:30";
 
 export const contactEmail = "indiaaustrals@indiandebatingleague.com";
+
+/** Where questions can be mailed, and who to reach about registration. */
+export const queryEmail = "indiaaustrals2027@gmail.com";
+export const registrationContacts = [
+  { name: "Vansh", whatsapp: "+91 9810025031", facebook: "https://www.facebook.com/vansh.chadha.31/" },
+  { name: "Sanjyot", whatsapp: "+91 8779972797", facebook: "https://www.facebook.com/profile.php?id=61551836671569" },
+];

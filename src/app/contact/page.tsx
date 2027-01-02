@@ -1,7 +1,6 @@
+import Questions from "@/components/Questions";
 import Social from "@/components/Social";
-import { PageHead, Band } from "@/components/Shell";
-import Link from "next/link";
-import { portalLive } from "@/lib/portal";
+import { PageHead, Band, H2 } from "@/components/Shell";
 import { contactEmail } from "@/content/site";
 import { softEmail } from "@/lib/softEmail";
 
@@ -20,12 +19,11 @@ export default function Contact() {
     <>
       <PageHead title="Contact Us" lede="Write to us here:">
         <p className="mt-1 text-[19px] font-bold"><a href={`mailto:${contactEmail}`} className="underline underline-offset-4">{softEmail(contactEmail)}</a></p>
-        {portalLive && (
-          <p className="mt-4">
-            <Link href="/queries" prefetch={false} className="btn btn-gold">Ask the Organising Committee</Link>
-          </p>
-        )}
       </PageHead>
+      <Band tone="cream">
+        <H2>Raising Queries</H2>
+        <Questions />
+      </Band>
       <Band>
         <ul className="grid gap-4 lg:grid-cols-3">
           {cards.map((c) => (

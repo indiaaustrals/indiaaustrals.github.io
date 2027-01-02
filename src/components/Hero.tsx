@@ -20,6 +20,7 @@ export default function Hero() {
         <div className="mx-auto mt-6 flex max-w-sm flex-col justify-center gap-3 sm:max-w-none sm:flex-row">
           <Link href="/register" className="btn btn-gold">Register Your Institution</Link>
           <Link href="/tournament" className="btn btn-light">About the Tournament</Link>
+          <Link href="/queries" prefetch={false} className="btn btn-light">Raise a Query</Link>
         </div>
         <div className="mt-8"><Countdown /></div>
       </div>

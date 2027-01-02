@@ -14,7 +14,7 @@ export default function RegisterBar() {
     addEventListener("scroll", go, { passive: true });
     return () => removeEventListener("scroll", go);
   }, [path]);
-  if (!show || /^\/(register|portal|admin)/.test(path)) return null;
+  if (!show || /^\/(register|portal|admin|queries)/.test(path)) return null;
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gold/60 bg-navy px-4 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-2.5 lg:hidden">
       <Link href="/register" className="btn btn-gold w-full">Register Your Institution</Link>

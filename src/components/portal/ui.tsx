@@ -20,6 +20,15 @@ export function Field({
   );
 }
 
+export function Area({ label, ...area }: { label: string } & React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return (
+    <label className="block text-[13.5px] text-ink/80">
+      {label}
+      <textarea {...area} className={`${inputClass} min-h-32`} />
+    </label>
+  );
+}
+
 export function Button({
   quiet = false,
   className = "",

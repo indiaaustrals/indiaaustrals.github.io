@@ -48,6 +48,20 @@ export const paymentLabel: Record<PaymentStatus, string> = {
   verified: "Verified",
 };
 
+export type QueryStatus = "open" | "answered" | "closed";
+export type Query = {
+  id: string;
+  number: number;
+  asker_id: string;
+  assignee_id: string | null;
+  status: QueryStatus;
+  subject: string;
+  created_at: string;
+  updated_at: string;
+};
+export type QueryMessage = { id: number; author_id: string | null; from_staff: boolean; body: string; created_at: string };
+
+export const queryRef = (q: { number: number }) => `Q-${String(q.number).padStart(3, "0")}`;
 export const refOf = (r: { number: number }) => `IA27-${String(r.number).padStart(3, "0")}`;
 export const when = (iso: string | null) =>
   iso ? new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "";

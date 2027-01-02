@@ -97,6 +97,17 @@ database itself decides what each person may see or change. All of those rules a
 6. Publish. Registration starts closed. The dates in `registration.ts` only change what the
    pages say: someone has to open and close it in `/admin` at the right moment.
 
+### Queries
+
+Anyone logged in can ask the Organising Committee something at `/queries`, and read
+the answer there. Under Queries in `/admin`, a Super Admin sees every query, answers
+it, closes it, or assigns it to anyone who has a role and has logged in once. That
+person then sees the queries assigned to them, and no others. The page does not tell
+them who asked. A reply from the asker opens the query again.
+
+The asker is emailed when there is an answer, and staff when a query is assigned to
+them. Those emails carry a link, never the text of the query.
+
 ### Automatic emails
 
 Submitting a registration emails the university and Org Comm. Confirming, rejecting

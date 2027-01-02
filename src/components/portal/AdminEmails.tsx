@@ -92,7 +92,7 @@ export default function AdminEmails() {
       <div className="mt-2 max-w-[68ch] text-[14.5px] leading-[1.62]">
         Changes apply to emails written from now on. These placeholders are filled in for you:{" "}
         {["contact_name", "institution", "reference", "message", "portal_url", "admin_url"].map((p) => `{{${p}}}`).join(", ")}.
-        The message is what an organiser typed when deciding.
+        The message is what an organiser typed when deciding. Emails about queries use {"{{reference}}, {{queries_url}} and {{admin_url}}"} only.
       </div>
       <div className="mt-4 max-w-3xl border-t border-ink/15">
         {templates.map((t) => (

@@ -22,12 +22,12 @@ select is_empty($$
 select is((
   select string_agg(p.proname::text, ' ' order by p.proname::text collate "C") from pg_proc p where p.pronamespace = 'public'::regnamespace
     and has_function_privilege('authenticated', p.oid, 'execute')),
-  'add_registration_note my_access record_payment retry_email review_registration save_email_template save_registration set_registration_open',
+  'add_registration_note answer_query ask_query assign_query my_access record_payment reply_to_query retry_email review_registration save_email_template save_registration set_query_closed set_registration_open',
   'logged-in people can call exactly these');
 select is((
   select string_agg(p.proname::text, ' ' order by p.proname::text collate "C") from pg_proc p where p.pronamespace = 'private'::regnamespace
     and has_function_privilege('authenticated', p.oid, 'execute')),
-  'has_permission owns_registration uid', 'and none of the internal ones that change anything');
+  'has_permission is_staff owns_registration uid', 'and none of the internal ones that change anything');
 
 create table public.made_later (id int);
 create function public.made_later() returns int language sql as 'select 1';

@@ -56,7 +56,7 @@ select results_eq($$ select recipient from public.emails where kind = 'organiser
   $$ values ('comm@test.example') $$, 'a received payment emails the others who check payments, not the one who recorded it');
 
 select pg_temp.act(:comm);
-select throws_ok($$ select save_email_template('confirmed', 'Hi', 'Hello {{nmae}}') $$, '22023', 'There is no placeholder called {{nmae}}.', 'a mistyped placeholder is refused');
+select throws_ok($$ select save_email_template('confirmed', 'Hi', 'Hello {{nmae}}') $$, '22023', 'This email has no placeholder called {{nmae}}.', 'a mistyped placeholder is refused');
 select lives_ok($$ select save_email_template('confirmed', 'In: {{institution}}', 'Welcome') $$, 'Org Comm can change the wording');
 select record_payment(current_setting('test.reg')::uuid, 'verified', 10, 'INR', '');
 select review_registration(current_setting('test.reg')::uuid, 'confirmed');

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { Band, H2 } from "@/components/Shell";
 import { registrationNotice } from "@/content/registration";
 import { contactEmail } from "@/content/site";
@@ -102,7 +103,7 @@ function Mine({ access }: { access: Access }) {
             <H2>What you requested</H2>
             <Requested reg={reg} />
             <div className="mt-6 text-[14.5px]">
-              Need to change something? Write to{" "}
+              Need to change something? <Link className="border-b border-navy/40" href="/queries/">Send us a query</Link> or write to{" "}
               <a className="border-b border-navy/40" href={`mailto:${contactEmail}?subject=${encodeURIComponent(`Registration ${refOf(reg)}`)}`}>{contactEmail}</a>{" "}
               and we will reopen the form for you.
             </div>

@@ -8,7 +8,7 @@ import { contactEmail } from "@/content/site";
 import { Band } from "@/components/Shell";
 import { Button, Field, Say } from "./ui";
 
-export type Access = { userId: string; email: string; can: (permission: string) => boolean };
+export type Access = { userId: string; email: string; can: (permission: string) => boolean; /** Has any role, so can be assigned queries. */ staff: boolean };
 
 type State = { at: "loading" } | { at: "out"; note?: string } | { at: "error" } | { at: "in"; access: Access };
 
@@ -28,7 +28,7 @@ export default function Gate({ children }: { children: (access: Access) => React
     const permissions = access.permissions as string[];
     setState({
       at: "in",
-      access: { userId: data.session.user.id, email: access.email, can: (p) => permissions.includes(p) },
+      access: { userId: data.session.user.id, email: access.email, can: (p) => permissions.includes(p), staff: access.staff ?? permissions.length > 0 },
     });
   }, []);
 
@@ -68,9 +68,10 @@ export default function Gate({ children }: { children: (access: Access) => React
       <div className="border-b border-ink/15 bg-paper-2">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5 text-[13.5px]">
           <span className="min-w-0 [overflow-wrap:anywhere]">Logged in as {access.email}</span>
-          <span className="ml-auto flex gap-5">
+          <span className="ml-auto flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/portal/" className="border-b border-navy/40 hover:border-navy">My registration</Link>
-            {(access.can("registrations.read") || access.can("members.read")) && (
+            <Link href="/queries/" className="border-b border-navy/40 hover:border-navy">My queries</Link>
+            {access.staff && (
               <Link href="/admin/" className="border-b border-navy/40 hover:border-navy">Admin</Link>
             )}
             <button type="button" className="cursor-pointer border-b border-navy/40 hover:border-navy" onClick={async () => {

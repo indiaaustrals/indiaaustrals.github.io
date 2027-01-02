@@ -175,21 +175,6 @@ export const people: Person[] = [
     ],
   },
   {
-    slug: "vani-bhardwaj",
-    name: "Vani Bhardwaj",
-    group: "oc",
-    role: "Organising Committee",
-    country: "India",
-    region: "South Asia",
-    photo: "vani-bhardwaj",
-    bio: "Vani is an advocate based in New Delhi and a graduate of Dr. RMLNLU, Lucknow. They have organised five editions of the flagship RML Parliamentary Debate Tournament, and have also served as a Quarterfinals judge at the Malaysia Asian British Parliamentary Championship 2026 and judged the ESL Finals Panel at the Australian Women & Gender Minorities Debating Championship 2025.",
-    credits: [
-      { event: "abp", year: "2025", role: "Quarter-Finals Panellist" },
-      { event: "awgmdc", year: "2025", role: "ESL Finals Panellist" },
-      { event: "rmlpd", edition: "X–XIV", role: "Org Comm" },
-    ],
-  },
-  {
     slug: "vansh-chadha",
     name: "Vansh Chadha",
     group: "oc",
